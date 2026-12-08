@@ -1,4 +1,3 @@
-import type { ImportSourceId } from "@kaneo/importers";
 import { sql } from "drizzle-orm";
 import db from "../../database";
 import { importRunTable } from "../../database/schema";
@@ -14,7 +13,7 @@ export async function createImportRun({
 }: {
   workspaceId: string;
   userId: string;
-  source: ImportSourceId;
+  source: string;
   includeComments: boolean;
   projects: ImportRunProject[];
 }) {

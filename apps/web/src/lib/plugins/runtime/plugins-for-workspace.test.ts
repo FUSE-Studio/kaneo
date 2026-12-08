@@ -13,6 +13,7 @@ function installed(id: string): InstalledPlugin {
     official: false,
     settings: {},
     web: { entry: `/plugins/${id}/assets/index.js?v=1.0.0`, styles: null },
+    importSource: null,
     workspace: { enabled: true, settings: {}, configuredSecrets: [] },
   };
 }

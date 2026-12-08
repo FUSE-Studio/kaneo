@@ -2205,7 +2205,8 @@
 				"columns_other": "{{count, number}} columns",
 				"comments_other": "{{count, number}} comments",
 				"labels_other": "{{count, number}} labels",
-				"tasks_other": "{{count, number}} tasks"
+				"tasks_other": "{{count, number}} tasks",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"entry": {
 				"createProjectLink": "Import your projects",
@@ -2301,7 +2302,13 @@
 				"membersNote": "Assignees are matched to members of {{workspace}} by email. Invite your team first so their tasks stay assigned.",
 				"membersNoteTrello": "Assignees are matched to members of {{workspace}} by email, or by full name for Trello. Invite your team first so their tasks stay assigned.",
 				"selectAll": "Select all",
-				"membersNoteJira": "Assignees are matched to members of {{workspace}} by email, or by full name when Jira hides the email. Invite your team first so their tasks stay assigned."
+				"membersNoteJira": "Assignees are matched to members of {{workspace}} by email, or by full name when Jira hides the email. Invite your team first so their tasks stay assigned.",
+				"targetNew": "New project",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
+				"linkPeopleLabel": "Link people to members",
+				"targetFor": "Import {{name}} into",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it."
 			},
 			"sources": {
 				"connect": "Connect",
@@ -2421,6 +2428,13 @@
 				"urlDescription": "Copy it from your browser. Data Center works too.",
 				"urlLabel": "Jira site URL",
 				"urlPlaceholder": "https://your-site.atlassian.net"
+			},
+			"people": {
+				"back": "Back to projects",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"title": "Match people"
 			}
 		},
 		"chatIntegrations": {

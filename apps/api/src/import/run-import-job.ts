@@ -11,7 +11,9 @@ import {
 } from "./runs/import-run-store";
 import { createProgressThrottle } from "./runs/progress-throttle";
 import type { OpenedImportSource } from "./source/open-import-source";
+import type { ImportTarget } from "./target/resolve-import-target";
 import { writeImportedProject } from "./write-imported-project";
+import type { PersonLink } from "./writer/find-person-link";
 
 export type ImportJobState = { projects: ImportRunProject[] };
 
@@ -20,6 +22,13 @@ export type ImportJob = {
   workspaceId: string;
   userId: string;
   includeComments: boolean;
+  choices: Record<string, unknown>;
+  /** The existing project each source project goes into; the others become new projects. */
+  targets: ReadonlyMap<string, ImportTarget>;
+  linkPeople: boolean;
+  people: readonly PersonLink[];
+  /** The API's public URL, ending in /api, for links to copied attachments. */
+  assetBaseUrl: string;
   opened: OpenedImportSource;
   state: ImportJobState;
   signal: AbortSignal;
@@ -57,6 +66,7 @@ async function readSourceProject(
   try {
     return await job.opened.source.readProject(sourceId, {
       includeComments: job.includeComments,
+      choices: job.choices,
       onProgress: progress.report,
       signal: job.signal,
     });
@@ -94,13 +104,23 @@ async function importProject(
 
   await store.save({ message: `Saving ${entry.name}` });
 
+  // Copying attachments reports progress before the project is saved.
+  const progress = createProgressThrottle((message) => {
+    void store.save({ message });
+  });
   try {
     const written = await writeImportedProject({
       workspaceId: job.workspaceId,
       userId: job.userId,
-      source: job.opened.sourceId,
+      source: job.opened.externalSource,
       project,
       includeComments: job.includeComments,
+      target: job.targets.get(entry.sourceId) ?? null,
+      linkPeople: job.linkPeople,
+      people: job.people,
+      assetBaseUrl: job.assetBaseUrl,
+      signal: job.signal,
+      onProgress: progress.report,
     });
     await store.save({
       projects: updateProject(job, index, {
@@ -110,6 +130,8 @@ async function importProject(
       }),
     });
   } catch (error) {
+    // The run fails its unfinished projects with the reason it stopped.
+    if (job.signal.aborted) return;
     if (!(error instanceof HTTPException)) {
       logImportError("Failed to save an imported project", job.runId, error);
     }
@@ -119,6 +141,8 @@ async function importProject(
         error: error instanceof HTTPException ? error.message : SAVE_FAILED,
       }),
     });
+  } finally {
+    progress.cancel();
   }
 }
 

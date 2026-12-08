@@ -2,7 +2,7 @@
 
 Build plugins that extend [Kaneo](https://kaneo.app)'s API and web app.
 
-A plugin is a normal npm package. Its server entry adds routes, reacts to task events and keeps data in per-workspace storage. Its web entry adds project views, task panels, workspace pages and commands. Operators declare plugins in `kaneo.config.ts` with [`@kaneo/config`](https://www.npmjs.com/package/@kaneo/config), and workspace admins turn them on per workspace.
+A plugin is a normal npm package. Its server entry adds routes, reacts to task events, keeps data in per-workspace storage and can add an import source. Its web entry adds project views, task panels, workspace pages and commands. Operators declare plugins in `kaneo.config.ts` with [`@kaneo/config`](https://www.npmjs.com/package/@kaneo/config), and workspace admins turn them on per workspace.
 
 Full guide: [Writing plugins](https://kaneo.app/docs/core/plugins/writing-plugins).
 
@@ -11,7 +11,7 @@ Full guide: [Writing plugins](https://kaneo.app/docs/core/plugins/writing-plugin
 | Import | Use it for |
 |---|---|
 | `@kaneo/plugin-sdk` | `definePlugin()`, the typed factory operators call in `kaneo.config.ts` |
-| `@kaneo/plugin-sdk/server` | `defineServer()` and the server context: routes, webhooks, guards, events, storage, settings, scheduled jobs, logger |
+| `@kaneo/plugin-sdk/server` | `defineServer()` and the server context: routes, webhooks, guards, events, storage, settings, scheduled jobs, import sources, logger |
 | `@kaneo/plugin-sdk/web` | `defineWeb()` and hooks such as `usePluginApi`, `useTasks`, `useT` and `useOpenTask` |
 | `@kaneo/plugin-sdk/ui` | Kaneo's own components: `Button`, `Badge`, `Input`, `Switch`, `Spinner` and more |
 | `@kaneo/plugin-sdk/theme.css` | Tailwind tokens mapped to Kaneo's CSS variables |

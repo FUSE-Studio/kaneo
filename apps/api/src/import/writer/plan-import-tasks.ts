@@ -4,6 +4,7 @@ import type {
   ImportedTask,
 } from "@kaneo/importers";
 import { VALID_PRIORITIES } from "../../task/validate-task-fields";
+import { importPersonName } from "./import-person-name";
 
 export type BoardColumn = { id: string; slug: string };
 
@@ -21,6 +22,10 @@ export type PlannedImportTask = {
   dueDate: Date | null;
   createdAt: Date;
   userId: string | null;
+  /** The member who created the task, when the creator is one. */
+  creatorId: string | null;
+  /** The source's name for the creator, kept when they are not matched to a member. */
+  creatorName: string | null;
   labelKeys: readonly string[];
   comments: readonly ImportedComment[];
 };
@@ -31,8 +36,12 @@ type PlanImportTasksInput = {
   fallbackColumn: BoardColumn | null;
   numbers: readonly number[];
   now: Date;
-  newId: () => string;
+  /** The ID for the task at this index in the project. */
+  newId: (index: number) => string;
   assign: (person: ImportedPerson | undefined) => string | null;
+  resolveAuthor?: (person: ImportedPerson) => string | null;
+  /** The last position in use per column ID, or per `status:<status>` without a column. */
+  startPositions?: ReadonlyMap<string, number>;
 };
 
 const UNTITLED_TASK = "Untitled task";
@@ -75,8 +84,10 @@ export function planImportTasks({
   now,
   newId,
   assign,
+  resolveAuthor = () => null,
+  startPositions,
 }: PlanImportTasksInput): PlannedImportTask[] {
-  const positions = new Map<string, number>();
+  const positions = new Map<string, number>(startPositions);
 
   return tasks.map((task, index) => {
     const number = numbers[index];
@@ -85,11 +96,12 @@ export function planImportTasks({
     }
     const placement = placeTask(task, columns, fallbackColumn);
     const bucket = placement.columnId ?? `status:${placement.status}`;
+    const creatorId = task.creator ? resolveAuthor(task.creator) : null;
     const position = (positions.get(bucket) ?? 0) + 1;
     positions.set(bucket, position);
 
     return {
-      id: newId(),
+      id: newId(index),
       key: task.key,
       number,
       title: task.title.trim() || UNTITLED_TASK,
@@ -101,6 +113,8 @@ export function planImportTasks({
       dueDate: parseImportDate(task.dueDate),
       createdAt: parseImportDate(task.createdAt) ?? now,
       userId: assign(task.assignee),
+      creatorId,
+      creatorName: creatorId ? null : importPersonName(task.creator),
       labelKeys: task.labelKeys,
       comments: task.comments,
     };

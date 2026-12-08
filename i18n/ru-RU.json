@@ -2273,7 +2273,11 @@
 				"tasks_few": "{{count, number}} задачи",
 				"tasks_many": "{{count, number}} задач",
 				"tasks_one": "{{count, number}} задача",
-				"tasks_other": "{{count, number}} задачи"
+				"tasks_other": "{{count, number}} задачи",
+				"attachments_few": "{{count, number}} attachments",
+				"attachments_many": "{{count, number}} attachments",
+				"attachments_one": "{{count, number}} attachment",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"entry": {
 				"createProjectLink": "Импортируйте свои проекты",
@@ -2378,7 +2382,13 @@
 				"membersNote": "Исполнители сопоставляются с участниками рабочей области {{workspace}} по адресу электронной почты. Сначала пригласите свою команду, чтобы назначенные им задачи сохранились.",
 				"membersNoteTrello": "Исполнители сопоставляются с участниками рабочей области {{workspace}} по адресу электронной почты, а для Trello — по полному имени. Сначала пригласите свою команду, чтобы назначенные им задачи сохранились.",
 				"selectAll": "Выбрать все",
-				"membersNoteJira": "Исполнители сопоставляются с участниками рабочей области {{workspace}} по адресу электронной почты, а когда Jira скрывает адрес — по полному имени. Сначала пригласите свою команду, чтобы назначенные им задачи сохранились."
+				"membersNoteJira": "Исполнители сопоставляются с участниками рабочей области {{workspace}} по адресу электронной почты, а когда Jira скрывает адрес — по полному имени. Сначала пригласите свою команду, чтобы назначенные им задачи сохранились.",
+				"targetNew": "New project",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
+				"linkPeopleLabel": "Link people to members",
+				"targetFor": "Import {{name}} into",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it."
 			},
 			"sources": {
 				"connect": "Подключить",
@@ -2555,6 +2565,13 @@
 				"urlDescription": "Скопируйте его из браузера. Data Center тоже поддерживается.",
 				"urlLabel": "URL сайта Jira",
 				"urlPlaceholder": "https://your-site.atlassian.net"
+			},
+			"people": {
+				"back": "Back to projects",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"title": "Match people"
 			}
 		},
 		"chatIntegrations": {

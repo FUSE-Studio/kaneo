@@ -2,8 +2,10 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   describeImportError,
   type ImportErrorContext,
+  isUnexpectedImportError,
   sanitizeImportMessage,
 } from "./describe-import-error";
+import { PluginOutputError } from "./plugin-output-error";
 
 class SourceHttpError extends Error {
   constructor(
@@ -134,5 +136,22 @@ describe("sanitizeImportMessage", () => {
     const message = sanitizeImportMessage("x".repeat(900), []);
     expect(message?.length).toBe(500);
     expect(message?.endsWith("...")).toBe(true);
+  });
+});
+
+describe("plugin output errors", () => {
+  it("are a 502 with the plugin's message, and count as unexpected", () => {
+    const error = new PluginOutputError("The Acme plugin sent a bad list.");
+
+    expect(describeImportError(error, context)).toEqual({
+      status: 502,
+      message: "The Acme plugin sent a bad list.",
+    });
+    expect(isUnexpectedImportError(error)).toBe(true);
+    expect(isUnexpectedImportError(new TypeError("x"))).toBe(true);
+    expect(isUnexpectedImportError(new Error("Wrong password"))).toBe(false);
+    expect(
+      isUnexpectedImportError(new DOMException("slow", "TimeoutError")),
+    ).toBe(false);
   });
 });

@@ -67,6 +67,7 @@ type ServerContext<Options, Settings> = {
   settings(workspaceId: string): Promise<SettingsValues<Settings>>;
   enabledWorkspaces(): Promise<string[]>;
   schedule(name: string, cron: string, run: () => void | Promise<void>): void;
+  importSource(config: ImportSourceConfig): void;
 };
 ```
 
@@ -166,6 +167,56 @@ Storage stays with the workspace when a project moves, so plugins that store pro
 #### schedule
 
 `schedule(name, cron, run)` runs `run` on a cron schedule, such as `"0 * * * *"` for the start of every hour. `name` identifies the job within your plugin. Cron schedules use UTC. Kaneo attempts each occurrence at most once across API instances. A failure or interruption leaves that occurrence claimed. Later occurrences can run once the lease is free. Jobs are not tied to a workspace.
+
+#### importSource
+
+`importSource(config)` adds an import source to **Settings → Workspace → Import** in workspaces where the plugin is on. Call it in `setup`. A plugin can add one; a second call, or an invalid config, makes the plugin fail at the start stage.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `name` | `string` | The tool's name, such as `Asana`. Shown in the source list and in messages. Imported comments and tasks record your plugin as their source and show this name. |
+| `description` | `string`, optional | One line under the name in the source list |
+| `intro` | `string`, optional | Shown above the connect form |
+| `unit` | `"project"`, `"board"`, or `"team"`, optional | What one item in the tool is called. Defaults to `project`. |
+| `fields` | Fields | The connect form, as `text` and `secret` [settings fields](#settings-fields). Leave it empty for a tool that needs no sign-in; the form then only has **Continue**. A `text` field's `default` is shown as its placeholder and used when the field is left blank. |
+| `choices` | Choices, optional | Choices about one import, as `boolean` and `select` [settings fields](#settings-fields). Shown next to the project list, under **Import comments**. |
+| `credentialHint` | `string`, optional | Added to the message when the tool rejects the credentials (HTTP 401 or 403), such as `Check the API token.` |
+| `connect(credentials, { fetch, signal })` | Function | Signs in and returns an `ImportSource`. May be `async`. |
+
+`credentials` holds the validated field values, typed like [settings values](#how-values-are-typed). Kaneo holds them in memory while it lists projects and runs the import, and never stores, logs, or returns them. Secret field values are removed from error messages.
+
+`choices` reach `readProject` as `options.choices`, typed like settings values, with each choice's default filled in when the person importing leaves it alone. A `select` choice without a `default` starts on its first option. Use choices for what one import brings over, such as whether to include completed tasks, and fields for how to sign in.
+
+`fetch` has the signature of the global `fetch`, with a URL string as its first argument. Make every request with it: it refuses private and loopback addresses unless the operator allows them, follows redirects safely, and is aborted with `signal` when the import times out or the server shuts down. Kaneo can't make a plugin use it. Requests made with the global `fetch` get none of these protections, so operators should only install plugins they trust.
+
+An `ImportSource` has two methods and an optional third:
+
+| Method | Returns |
+| --- | --- |
+| `listProjects()` | The projects the credentials can read, as `{ id, name, detail? }`. `detail` is shown next to the name, such as a team or workspace. |
+| `readProject(id, { includeComments, choices, onProgress?, signal? })` | One project as an `ImportedProject`. Call `onProgress(message)` with short progress lines, which the import page shows. |
+| `listPeople(projectIds, { choices, signal? })`, optional | The people who appear in those projects (assignees, creators, and comment authors), as `{ key, name?, email? }[]`, where `key` is the person's ID in the tool. When present, the person importing matches them to members before the import starts. People you leave out are matched automatically. Matched tasks and comments belong to that member, and Kaneo records who ran the import. |
+
+`ImportedProject`, and the types it uses, are exported from `@kaneo/plugin-sdk/server`:
+
+| Field | Type |
+| --- | --- |
+| `name` | `string` |
+| `key` | `string`, optional. The project key. Kaneo makes one from the name when it is missing or taken. |
+| `description` | `string`, optional, Markdown |
+| `columns` | `{ key, name, isFinal }[]`, in board order |
+| `labels` | `{ key, name, color }[]` |
+| `tasks` | `ImportedTask[]` |
+| `relations` | `{ sourceKey, targetKey, type }[]`, where `type` is `subtask`, `blocks`, or `related` and the keys are task keys |
+| `warnings` | `string[]`, shown in the import report |
+
+Each `ImportedTask` has `key`, `title`, `description` (Markdown), `priority` (`no-priority`, `low`, `medium`, `high`, or `urgent`), `columnKey` (a column's key, or `null` for the backlog), `labelKeys`, and `comments` (`{ author: { key?, name?, email? }, body, createdAt? }[]`). It can also have `number`, `archived`, `startDate`, `dueDate`, `createdAt` (ISO strings), `creator`, and `assignee` (both `{ key?, name?, email? }`). Give people the same `key` as `listPeople` so the matches chosen there apply. Assignees, creators and comment authors are matched to workspace members by the importer's choices, then by email, or by name when there is no email. Creators and authors who don't match are shown by their name or email from the tool.
+
+`attachments` is an optional list of `ImportedAttachment`: `{ name, mimeType?, size?, url?, replaces?, download? }`. Kaneo calls `download({ signal })` while it saves the project, after `readProject` has returned, and copies the file into storage. `signal` is aborted when the file takes too long or the import stops, so pass it to `fetch`. Give `url`, a link to the original, for when it can't: storage isn't set up, the file is larger than the upload limit, or the download fails. Leave out `download` for files that are only links. When the description shows the file, for example as an inline image, set `replaces` to the text there, such as the image's URL, and Kaneo puts the copied file's URL in its place. Other files are listed at the end of the description.
+
+Turning the plugin off removes its source from the import page and refuses new imports from it. An import that is already running finishes.
+
+When `connect` or a method throws, the person importing sees the error's message. An error named `SourceHttpError` with a numeric `status` is described by its HTTP status instead, for example as a sign-in failure for 401. A `TypeError`, `SyntaxError`, `RangeError`, or `ReferenceError` is shown as a response Kaneo could not read.
 
 ## Events
 

@@ -4892,6 +4892,9 @@
           },
           {
             "$ref": "#/components/schemas/KaneoImportConnection"
+          },
+          {
+            "$ref": "#/components/schemas/PluginImportConnection"
           }
         ],
         "discriminator": {
@@ -4902,7 +4905,8 @@
             "linear": "#/components/schemas/LinearImportConnection",
             "jira": "#/components/schemas/JiraImportConnection",
             "trello": "#/components/schemas/TrelloImportConnection",
-            "kaneo": "#/components/schemas/KaneoImportConnection"
+            "kaneo": "#/components/schemas/KaneoImportConnection",
+            "plugin": "#/components/schemas/PluginImportConnection"
           }
         },
         "description": "Where to import from and how to sign in. Credentials are used only for this request and the import it starts; they are never stored, logged, or returned."
@@ -5094,6 +5098,105 @@
           "apiKey"
         ]
       },
+      "PluginImportConnection": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "plugin"
+            ]
+          },
+          "pluginId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "ID of a plugin that adds an import source, from listPlugins. The plugin must be on in the workspace."
+          },
+          "credentials": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 4096
+            },
+            "default": {},
+            "description": "Values for the fields of the plugin's import source, keyed by field name. Used only for this import and never stored or logged."
+          }
+        },
+        "required": [
+          "source",
+          "pluginId"
+        ]
+      },
+      "ImportPeople": {
+        "type": "object",
+        "properties": {
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "suggestedUserId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The member with the same email, or else the only member with the same name."
+                }
+              },
+              "required": [
+                "key",
+                "name",
+                "email",
+                "suggestedUserId"
+              ]
+            },
+            "description": "People in the selected projects. Empty when the source cannot list them."
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "email"
+              ]
+            },
+            "description": "Members who can be linked: those with access to the target project, or for a new project, those not limited to selected projects, and the importer."
+          }
+        },
+        "required": [
+          "people",
+          "members"
+        ]
+      },
       "ImportRunEnvelope": {
         "type": "object",
         "properties": {
@@ -5116,14 +5219,7 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              "planka",
-              "plane",
-              "linear",
-              "jira",
-              "trello",
-              "kaneo"
-            ]
+            "description": "Where the import came from: planka, plane, linear, jira, trello or kaneo, or plugin:<pluginId> for an import source a plugin adds."
           },
           "status": {
             "type": "string",
@@ -5260,6 +5356,10 @@
           },
           "relations": {
             "type": "integer"
+          },
+          "attachments": {
+            "type": "integer",
+            "description": "Files copied into storage. Missing on imports from before attachments were imported."
           }
         },
         "required": [
@@ -5269,6 +5369,36 @@
           "comments",
           "assignees",
           "relations"
+        ]
+      },
+      "ImportPersonLink": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 320
+          },
+          "userId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The workspace member this person is, or null to link nobody."
+          }
+        },
+        "required": [
+          "userId"
         ]
       },
       "ImportRunList": {
@@ -7042,6 +7172,9 @@
             ],
             "description": "Web bundle paths, relative to the API base URL. Null when the plugin has no web entry."
           },
+          "importSource": {
+            "$ref": "#/components/schemas/PluginImportSource"
+          },
           "workspace": {
             "$ref": "#/components/schemas/WorkspacePluginState"
           }
@@ -7055,6 +7188,7 @@
           "official",
           "settings",
           "web",
+          "importSource",
           "workspace"
         ]
       },
@@ -7273,6 +7407,62 @@
             ]
           }
         ]
+      },
+      "PluginImportSource": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "intro": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shown above the connect form."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "project",
+              "board",
+              "team"
+            ],
+            "description": "What one item in the source is called."
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PluginSettingField"
+            },
+            "description": "The connect form's fields, sent as credentials to listImportSourceProjects and startImportRun. Only text and secret fields are used."
+          },
+          "choices": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PluginSettingField"
+            },
+            "description": "Per-import choices shown next to the project list, sent as choices to startImportRun. Only boolean and select fields are used."
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "intro",
+          "unit",
+          "fields",
+          "choices"
+        ],
+        "description": "The import source the plugin adds to Settings → Import. Null when it adds none."
       },
       "WorkspacePluginState": {
         "type": [
@@ -26266,7 +26456,7 @@
           "Import"
         ],
         "summary": "List projects in an import source",
-        "description": "Sign in to PLANKA, Plane, Linear, Jira, Trello or another Kaneo instance and list the projects that can be imported. The credentials are used only for this request; they are never stored, logged, or returned.",
+        "description": "Sign in to PLANKA, Plane, Linear, Jira, Trello, another Kaneo instance or an import source a plugin adds, and list the projects that can be imported. The credentials are used only for this request; they are never stored, logged, or returned.",
         "requestBody": {
           "required": true,
           "content": {
@@ -26302,7 +26492,7 @@
             }
           },
           "400": {
-            "description": "Invalid body, credentials the source rejected, or a destination this server may not reach",
+            "description": "Invalid body, credentials the source rejected, a destination this server may not reach, or a plugin import source that is not installed or not on in the workspace",
             "content": {
               "application/json": {
                 "schema": {
@@ -26367,14 +26557,14 @@
         }
       }
     },
-    "/import/runs": {
+    "/import/people": {
       "post": {
-        "operationId": "startImportRun",
+        "operationId": "listImportPeople",
         "tags": [
           "Import"
         ],
-        "summary": "Start an import",
-        "description": "Import the selected source projects into the workspace as new Kaneo projects. The import runs in the background; poll getImportRun for progress. The credentials are held in memory only while the import runs; they are never stored, logged, or returned. Imported tasks do not send notifications or trigger integrations.",
+        "summary": "List people to match before an import",
+        "description": "Sign in to the source and list the people in the selected projects, each with a suggested workspace member, plus the members they can be matched to. Send the matches to startImportRun as people. The credentials are used only for this request; they are never stored, logged, or returned.",
         "requestBody": {
           "required": true,
           "content": {
@@ -26400,10 +26590,31 @@
                     "maxItems": 50,
                     "description": "Source project IDs from listImportSourceProjects, imported in this order."
                   },
-                  "includeComments": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Import task comments too. Defaults to true."
+                  "targets": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "default": {},
+                    "description": "Existing projects in this workspace to import selected source projects into, keyed by source project ID. Several source projects may share a target. A selected project without an entry becomes a new project. Needs project:update, task:create and label:create."
+                  },
+                  "choices": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    "default": {},
+                    "description": "Values for the choices a plugin import source declares, keyed by choice. Choices left out use their defaults. Built-in sources have no choices."
                   }
                 },
                 "required": [
@@ -26416,18 +26627,18 @@
           }
         },
         "responses": {
-          "202": {
-            "description": "The import started",
+          "200": {
+            "description": "People and the members they can match",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ImportRunEnvelope"
+                  "$ref": "#/components/schemas/ImportPeople"
                 }
               }
             }
           },
           "400": {
-            "description": "Invalid body, credentials the source rejected, a destination this server may not reach, or a selected project the source no longer lists",
+            "description": "Invalid body, credentials the source rejected, a destination this server may not reach, a plugin import source that is not installed or not on in the workspace, or an archived target project",
             "content": {
               "application/json": {
                 "schema": {
@@ -26457,7 +26668,7 @@
             }
           },
           "403": {
-            "description": "Missing workspace:manage_settings or project:create permission",
+            "description": "Missing workspace:manage_settings or project:create permission; with targets, also project:update, task:create or label:create; or no access to the target project",
             "content": {
               "application/json": {
                 "schema": {
@@ -26467,7 +26678,182 @@
             }
           },
           "404": {
-            "description": "Workspace not found",
+            "description": "Workspace or target project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "People are already being listed for this workspace on this server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          },
+          "502": {
+            "description": "The source could not be reached or answered with an error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/import/runs": {
+      "post": {
+        "operationId": "startImportRun",
+        "tags": [
+          "Import"
+        ],
+        "summary": "Start an import",
+        "description": "Import the selected source projects into the workspace. Each becomes a new Kaneo project unless targets names an existing project for it; importing into an existing project also needs project:update, task:create and label:create. The import runs in the background; poll getImportRun for progress. The credentials are held in memory only while the import runs; they are never stored, logged, or returned. Imported tasks do not send notifications or trigger integrations.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "workspaceId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "connection": {
+                    "$ref": "#/components/schemas/ImportConnection"
+                  },
+                  "projectIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "description": "Source project IDs from listImportSourceProjects, imported in this order."
+                  },
+                  "includeComments": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Import task comments too. Defaults to true."
+                  },
+                  "choices": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    "default": {},
+                    "description": "Values for the choices a plugin import source declares, keyed by choice. Choices left out use their defaults. Built-in sources have no choices."
+                  },
+                  "targets": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "default": {},
+                    "description": "Existing projects in this workspace to import selected source projects into, keyed by source project ID. Several source projects may share a target. A selected project without an entry becomes a new project. Needs project:update, task:create and label:create."
+                  },
+                  "linkPeople": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Credit task creators and comment authors who match a workspace member, by email or else by a unique name, to that member. When false, nobody is matched automatically: they are named, and their comments belong to the importer, except people linked in people. Assignees are always matched. Defaults to true."
+                  },
+                  "people": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ImportPersonLink"
+                    },
+                    "maxItems": 2000,
+                    "default": [],
+                    "description": "Matches chosen in the match-people step, from listImportPeople. They apply to assignees, creators and comment authors and win over automatic matching."
+                  }
+                },
+                "required": [
+                  "workspaceId",
+                  "connection",
+                  "projectIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "The import started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportRunEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, credentials the source rejected, a destination this server may not reach, a plugin import source that is not installed or not on in the workspace, an invalid choice, a matched member who can't be added to the project, or a selected project the source no longer lists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Workspace plan has expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing workspace:manage_settings or project:create permission; with targets, also project:update, task:create or label:create; or no access to the target project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Workspace or target project not found",
             "content": {
               "application/json": {
                 "schema": {

@@ -1,5 +1,7 @@
 import { Calendar, CircleAlert, History, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { externalSourceName } from "@/components/activity/external-source-name";
+import { useGetPlugins } from "@/hooks/queries/plugin/use-get-plugins";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import useGetWorkspaceUsers from "@/hooks/queries/workspace-users/use-get-workspace-users";
 import { formatDateMedium, formatRelativeTime } from "@/lib/format";
@@ -14,6 +16,9 @@ import {
 import { TimelineContent, TimelineItem } from "../ui/timeline";
 import CommentCard from "./comment-card";
 import { isCommentActivity } from "./utils";
+
+// Forge comments show their author as a forge user even without a name.
+const FORGE_SOURCES = new Set(["github", "gitea", "gitlab"]);
 
 type ActivityItem = {
   type: string;
@@ -429,7 +434,17 @@ function Activity({
       )
     : null;
 
-  const isExternalComment = Boolean(activity.externalSource);
+  const { data: pluginList } = useGetPlugins(workspace?.id);
+  const sourceName = externalSourceName(
+    activity.externalSource,
+    pluginList?.plugins,
+  );
+  const isForgeComment = FORGE_SOURCES.has(activity.externalSource ?? "");
+  // An imported comment whose author was matched to a member has no external
+  // name: it shows that member, still marked as imported.
+  const isExternalComment = Boolean(
+    activity.externalSource && (activity.externalUserName || isForgeComment),
+  );
   const actorName = user?.user?.name || t("common:people.someone");
 
   if (isCommentActivity(activity)) {
@@ -457,11 +472,14 @@ function Activity({
             user={commentUser}
             createdAt={activity.createdAt}
             importedBy={
-              activity.userId && activity.externalSource !== "github"
+              isExternalComment &&
+              activity.userId &&
+              activity.externalSource !== "github"
                 ? actorName
                 : undefined
             }
             externalSource={activity.externalSource}
+            sourceName={sourceName}
             externalUrl={activity.externalUrl}
           />
         </TimelineContent>
@@ -470,6 +488,11 @@ function Activity({
   }
 
   const isCreated = ["create", "created", "task"].includes(activity.type);
+  // Imported tasks name their creator in the source, who may not be a member.
+  const importedCreator =
+    isCreated && activity.externalSource ? activity.externalUserName : null;
+  const shownUser = importedCreator ? null : user || null;
+  const shownName = importedCreator || actorName;
 
   return (
     <TimelineItem
@@ -478,13 +501,13 @@ function Activity({
     >
       <span className="flex h-5 w-4.5 shrink-0 items-center justify-center text-muted-foreground">
         {isCreated ? (
-          <ActorAvatar user={user || null} fallbackName={actorName} />
+          <ActorAvatar user={shownUser} fallbackName={shownName} />
         ) : (
           getActivityTypeIcon(activity.type)
         )}
       </span>
       <TimelineContent className="min-w-0 flex-1 text-[13px] text-foreground leading-5">
-        <UserHoverName user={user || null} fallbackName={actorName} />{" "}
+        <UserHoverName user={shownUser} fallbackName={shownName} />{" "}
         {renderActivityContent({
           activity,
           workspaceUsers: workspaceUsers as WorkspaceUser[] | undefined,
@@ -492,6 +515,9 @@ function Activity({
         })}{" "}
         <span className="whitespace-nowrap text-muted-foreground/60 text-xs">
           · {formatRelativeTime(activity.createdAt)}
+          {importedCreator && activity.userId
+            ? ` · ${t("activity:comment.importedBy", { name: actorName })}`
+            : null}
         </span>
       </TimelineContent>
     </TimelineItem>

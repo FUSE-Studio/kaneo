@@ -8,6 +8,8 @@ export type ImportConnectValues = {
   email: string;
   password: string;
   plankaSignIn: PlankaSignIn;
+  /** Values for the fields of an import source a plugin adds. */
+  credentials: Record<string, string>;
 };
 
 export const EMPTY_CONNECT_VALUES: ImportConnectValues = {
@@ -18,4 +20,5 @@ export const EMPTY_CONNECT_VALUES: ImportConnectValues = {
   email: "",
   password: "",
   plankaSignIn: "apiKey",
+  credentials: {},
 };

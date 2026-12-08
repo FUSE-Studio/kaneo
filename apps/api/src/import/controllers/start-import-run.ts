@@ -20,6 +20,10 @@ import {
   openImportSource,
 } from "../source/open-import-source";
 import { selectSourceProjects } from "../source/select-source-projects";
+import { resolveImportTargets } from "../target/resolve-import-targets";
+import { assertLinkedMembers } from "../people/assert-linked-members";
+import { loadImportCandidates } from "../people/load-import-candidates";
+import type { PersonLink } from "../writer/find-person-link";
 
 const CONNECT_TIMEOUT_MS = 90_000;
 
@@ -29,11 +33,19 @@ type StartImportRunInput = {
   connection: ImportConnectionInput;
   projectIds: string[];
   includeComments: boolean;
+  choices: Record<string, unknown>;
+  targets: Record<string, string>;
+  linkPeople: boolean;
+  people: PersonLink[];
+  /** The API's public URL, ending in /api, for links to copied attachments. */
+  assetBaseUrl: string;
 };
 
 async function connectAndList(
   slot: ImportSlot,
   connection: ImportConnectionInput,
+  workspaceId: string,
+  choices: Readonly<Record<string, unknown>>,
 ): Promise<{ opened: OpenedImportSource; available: SourceProject[] }> {
   const timer = setTimeout(() => {
     slot.controller.abort(
@@ -42,7 +54,11 @@ async function connectAndList(
   }, CONNECT_TIMEOUT_MS);
 
   try {
-    const opened = await openImportSource(connection, slot.controller.signal);
+    const opened = await openImportSource(connection, {
+      workspaceId,
+      signal: slot.controller.signal,
+      choices,
+    });
     try {
       return { opened, available: await opened.source.listProjects() };
     } catch (error) {
@@ -59,6 +75,11 @@ async function startImportRun({
   connection,
   projectIds,
   includeComments,
+  choices,
+  targets,
+  linkPeople,
+  people,
+  assetBaseUrl,
 }: StartImportRunInput) {
   const slot = reserveImportSlot();
   if (!slot) {
@@ -69,7 +90,24 @@ async function startImportRun({
 
   try {
     await assertNoRunningImport(workspaceId);
-    const { opened, available } = await connectAndList(slot, connection);
+    const resolvedTargets = await resolveImportTargets(
+      workspaceId,
+      userId,
+      projectIds,
+      targets,
+    );
+    if (people.length > 0) {
+      assertLinkedMembers(
+        people,
+        await loadImportCandidates(workspaceId, userId, resolvedTargets),
+      );
+    }
+    const { opened, available } = await connectAndList(
+      slot,
+      connection,
+      workspaceId,
+      choices,
+    );
     const projects = selectSourceProjects(
       projectIds,
       available,
@@ -91,6 +129,11 @@ async function startImportRun({
         workspaceId,
         userId,
         includeComments,
+        choices: opened.choices,
+        targets: resolvedTargets.bySource,
+        linkPeople,
+        people,
+        assetBaseUrl,
         opened,
         state,
         signal: slot.controller.signal,

@@ -32,6 +32,7 @@ vi.mock("../../project/controllers/insert-project", () => ({
 }));
 
 const input = {
+  id: "project-1",
   workspaceId: "workspace-1",
   name: "Website",
   userId: "user-1",
@@ -68,6 +69,7 @@ describe("createImportProject", () => {
     expect(mocks.steps).toEqual(["insert WEB", "fill", "place"]);
     const [tx] = mocks.insertUnplacedProject.mock.calls[0] ?? [];
     expect(mocks.insertUnplacedProject).toHaveBeenCalledWith(tx, {
+      id: "project-1",
       workspaceId: "workspace-1",
       name: "Website",
       icon: "Layout",

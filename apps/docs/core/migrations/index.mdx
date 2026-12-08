@@ -1,9 +1,9 @@
 ---
 title: Import from other tools
-description: Bring projects from Linear, Jira, Trello, Plane, PLANKA, or another Kaneo instance into a Kaneo workspace.
+description: Bring projects from Linear, Jira, Trello, Plane, PLANKA, another Kaneo instance, or a tool a plugin adds into a Kaneo workspace.
 ---
 
-Kaneo can copy projects from another tool into your workspace. You connect a source with a key, choose the projects you want, and Kaneo recreates them as new Kaneo projects. Kaneo only reads from the source; nothing there is changed. Imports work on [Kaneo Cloud](https://cloud.kaneo.app) and on self-hosted instances.
+Kaneo can copy projects from another tool into your workspace. You connect a source with a key, choose the projects you want, and Kaneo recreates them as new Kaneo projects or adds them to one you already have. Kaneo only reads from the source; nothing there is changed. Imports work on [Kaneo Cloud](https://cloud.kaneo.app) and on self-hosted instances.
 
 ## Sources
 
@@ -16,9 +16,11 @@ Kaneo can copy projects from another tool into your workspace. You connect a sou
 | PLANKA | Board | [Import from PLANKA](/core/migrations/from-planka) |
 | Another Kaneo instance | Project | [Import from another Kaneo instance](/core/migrations/from-kaneo) |
 
+[Plugins](/core/plugins) can add more sources. A plugin's source appears in the list in workspaces where the plugin is on. To build one, see [Import sources](/core/plugins/writing-plugins#import-sources).
+
 ## Start an import
 
-Only workspace admins can import. Importing needs permission to manage workspace settings and to create projects, which owners and admins have by default.
+Only workspace admins can import. Importing needs permission to manage workspace settings and to create projects, which owners and admins have by default. Importing into an existing project also needs permission to edit projects and to create tasks.
 
 <Steps>
   <Step title="Open the importer">
@@ -28,7 +30,10 @@ Only workspace admins can import. Importing needs permission to manage workspace
     Choose where you are importing from and paste the key or token it needs. Each source guide explains where to find it.
   </Step>
   <Step title="Choose projects">
-    Select the projects to import, up to 50 at a time. Comments are included by default; turn them off if you don't need them.
+    Select the projects to import, up to 50 at a time. Each project you select becomes a new project, or choose one of your existing projects in the drop-down next to it. Comments are included by default; turn them off if you don't need them. Sources that plugins add can offer more choices here.
+  </Step>
+  <Step title="Match people">
+    With **Link people to members** on, sources that can list their people show each one with a suggested member: the member with the same email, or else the only member with the same name. Change any match, or choose **Don't link**. Sources that can't list people skip this step and match automatically.
   </Step>
   <Step title="Watch the progress">
     The import runs on the server, so you can leave the page and come back. A workspace runs one import at a time. **Recent imports** lists past runs with a report for each project (counts and warnings) and a link to the new project.
@@ -39,15 +44,17 @@ Only workspace admins can import. Importing needs permission to manage workspace
 
 These rules apply to every source.
 
-### Each import creates new projects
+### New or existing projects
 
-Every selected source project becomes a new Kaneo project. Kaneo never updates or merges into an existing project, so running the same import twice gives you two copies.
+By default, every selected source project becomes a new Kaneo project. Running the same import twice gives you two copies.
 
-If a project fails to import, nothing of it is left behind. If an import finishes but the result is not what you want, delete the project and import it again.
+To add a source project's tasks to a project you already have, choose that project in the drop-down next to the source project. Several source projects can go into the same project. You need access to that project and permission to edit projects and create tasks, and the project can't be archived. Kaneo keeps the project's name, key, description, and columns. An imported column joins the project's column with the same name; other columns are added after the project's own. A project with no tasks yet takes the source's board instead, as a new project would: its columns follow the source's order, and its other columns are removed, except any that a workflow rule uses, which stay at the end. Imported tasks get the project's next task numbers instead of their numbers from the source. Kaneo doesn't check for tasks it imported before, so importing the same source project again adds the tasks again.
+
+If a project fails to import, nothing of it is left behind: no new project, and no tasks in an existing one. If an import into a new project finishes but the result is not what you want, delete the project and import it again.
 
 ### Project keys and task numbers
 
-The new project keeps the source's project key, for example `WEB` from Plane or `ENG` from Linear, when no other project in the workspace uses it. If the key is taken, Kaneo adds a suffix, for example `WEB-2`.
+These apply when the import creates a new project. The new project keeps the source's project key, for example `WEB` from Plane or `ENG` from Linear, when no other project in the workspace uses it. If the key is taken, Kaneo adds a suffix, for example `WEB-2`.
 
 Tasks keep their numbers from the source, so `WEB-12` stays `WEB-12`. A task without a number in the source, or with a number another task in the same import already has, gets the next number after the highest one. Tasks you create later continue from there.
 
@@ -55,17 +62,32 @@ Trello boards have no key, so Kaneo makes one from the board name. PLANKA boards
 
 ### Invite your team first
 
-Assignees are matched to workspace members by email. Anyone who isn't a member when you import gets their tasks imported unassigned. [Invite your team](/core/functional/collaborate-with-team) before you start.
+Assignees are matched to workspace members by email, unless you matched the person yourself in the **Match people** step. Anyone who isn't a member when you import gets their tasks imported unassigned. [Invite your team](/core/functional/collaborate-with-team) before you start.
 
 Some sources hide email addresses. Trello never shares other people's emails, Jira often hides them depending on each person's profile settings, and PLANKA hides them from accounts that are not admins. In those cases Kaneo matches by full name, ignoring case, and only when exactly one workspace member has that name.
 
 Kaneo has one assignee per task. When an item has several assignees, only the first is kept, and the report says how many items had more than one.
 
-### Comments and notifications
+### Comments, creators, and notifications
 
-Imported comments keep the original author's name and date, and are marked **Imported from** followed by the source name, for example **Imported from Linear**.
+Imported comments keep their date and are marked **Imported from** followed by the source name, for example **Imported from Linear**. When a source says who created a task, the task's history shows that too.
+
+With **Link people to members** on, which is the default, a comment or task created by someone who is a member, or whom you matched to one, belongs to that member. They can edit and delete those comments like their own, and Kaneo still records that you ran the import. Anyone else is shown by their name from the source, with **Imported by** and your name. Turn the switch off to show everyone that way.
 
 Imported tasks do not send notifications.
+
+### Attachments
+
+Sources that bring attachments copy each file into Kaneo's [file storage](/core/installation/object-storage-and-image-uploads) and add it to the task's description. Images shown in a description stay where they were; other files are listed under **Attachments** at the end.
+
+A file links to the original instead when:
+
+- This server has no file storage set up.
+- It is larger than the server's upload limit, 10 MB unless `S3_MAX_IMAGE_UPLOAD_BYTES` changes it.
+- It can't be downloaded, or the download takes too long.
+- It is a link in the source, for example to Google Drive or Dropbox.
+
+The import report counts the copied files and warns about any that link to the original. Those links may stop working once you stop using the source, so download anything you need from it first. Attachments on comments are not copied.
 
 ### Your key is not stored
 

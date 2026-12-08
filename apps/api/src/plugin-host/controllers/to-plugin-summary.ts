@@ -28,6 +28,19 @@ function assetUrl(plugin: LoadedPlugin, file: string): string {
   return `/plugins/${plugin.id}/assets/${encodeURIComponent(file)}?v=${encodeURIComponent(plugin.version)}`;
 }
 
+function toImportSourceSummary(plugin: LoadedPlugin) {
+  const source = plugin.server?.importSource;
+  if (!source) return null;
+  return {
+    name: source.name,
+    description: source.description ?? null,
+    intro: source.intro ?? null,
+    unit: source.unit ?? "project",
+    fields: source.fields,
+    choices: source.choices ?? {},
+  };
+}
+
 export function toPluginSummary(
   plugin: LoadedPlugin,
   workspace: WorkspacePluginState | null,
@@ -48,6 +61,7 @@ export function toPluginSummary(
             : null,
         }
       : null,
+    importSource: toImportSourceSummary(plugin),
     workspace,
   };
 }

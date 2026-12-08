@@ -1,4 +1,3 @@
-import type { ImportSourceId } from "@kaneo/importers";
 import type { importRunTable } from "../../database/schema";
 import {
   failUnfinishedProjects,
@@ -51,7 +50,7 @@ export function toImportRunResponse(
   return {
     id: current.id,
     workspaceId: current.workspaceId,
-    source: current.source as ImportSourceId,
+    source: current.source,
     status: runStatus(current.status),
     includeComments: current.includeComments,
     message: current.message,

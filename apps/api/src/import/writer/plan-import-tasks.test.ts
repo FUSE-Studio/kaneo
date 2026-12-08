@@ -20,7 +20,12 @@ function task(
   };
 }
 
-function plan(tasks: ImportedTask[], numbers = tasks.map((_, i) => 41 + i)) {
+function plan(
+  tasks: ImportedTask[],
+  numbers = tasks.map((_, i) => 41 + i),
+  startPositions?: ReadonlyMap<string, number>,
+  resolveAuthor?: (person: { name?: string }) => string | null,
+) {
   let id = 0;
   return planImportTasks({
     tasks,
@@ -33,6 +38,8 @@ function plan(tasks: ImportedTask[], numbers = tasks.map((_, i) => 41 + i)) {
     now,
     newId: () => `task-${++id}`,
     assign: (person) => (person?.email === "ana@example.com" ? "u-ana" : null),
+    startPositions,
+    resolveAuthor,
   });
 }
 
@@ -95,6 +102,60 @@ describe("planImportTasks", () => {
       { key: "a", number: 7, position: 1 },
       { key: "b", number: 3, position: 2 },
       { key: "c", number: 12, position: 1 },
+    ]);
+  });
+
+  it("places tasks after the positions a project already uses", () => {
+    const planned = plan(
+      [
+        task("a"),
+        task("b", { columnKey: null }),
+        task("c", { columnKey: "done" }),
+      ],
+      undefined,
+      new Map([
+        ["col-todo", 9],
+        ["status:planned", 4],
+      ]),
+    );
+
+    expect(planned.map(({ key, position }) => ({ key, position }))).toEqual([
+      { key: "a", position: 10 },
+      { key: "b", position: 5 },
+      { key: "c", position: 1 },
+    ]);
+  });
+
+  it("keeps the creator's name, or email when there is no name", () => {
+    const planned = plan([
+      task("a", { creator: { name: " Anne Stevens ", email: "a@x.test" } }),
+      task("b", { creator: { email: "b@x.test" } }),
+      task("c"),
+    ]);
+
+    expect(planned.map((item) => item.creatorName)).toEqual([
+      "Anne Stevens",
+      "b@x.test",
+      null,
+    ]);
+  });
+
+  it("credits a creator who is a member instead of naming them", () => {
+    const planned = plan(
+      [
+        task("a", { creator: { name: "Anne Stevens" } }),
+        task("b", { creator: { name: "Ben" } }),
+      ],
+      undefined,
+      undefined,
+      (person) => (person.name === "Anne Stevens" ? "u-anne" : null),
+    );
+
+    expect(
+      planned.map(({ creatorId, creatorName }) => ({ creatorId, creatorName })),
+    ).toEqual([
+      { creatorId: "u-anne", creatorName: null },
+      { creatorId: null, creatorName: "Ben" },
     ]);
   });
 
