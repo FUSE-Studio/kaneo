@@ -1,4 +1,3 @@
-import { IMPORT_SOURCE_IDS } from "@kaneo/importers";
 import { nullableResponseTimestamp, responseTimestamp, z } from "../openapi";
 import {
   IMPORT_RUN_PROJECT_STATUSES,
@@ -20,6 +19,33 @@ export const importSourceProjectListSchema = z
   .object({ projects: z.array(importSourceProjectSchema) })
   .openapi("ImportSourceProjectList");
 
+export const importPeopleSchema = z
+  .object({
+    people: z
+      .array(
+        z.object({
+          key: z.string(),
+          name: z.string().nullable(),
+          email: z.string().nullable(),
+          suggestedUserId: z.string().nullable().openapi({
+            description:
+              "The member with the same email, or else the only member with the same name.",
+          }),
+        }),
+      )
+      .openapi({
+        description:
+          "People in the selected projects. Empty when the source cannot list them.",
+      }),
+    members: z
+      .array(z.object({ id: z.string(), name: z.string(), email: z.string() }))
+      .openapi({
+        description:
+          "Members who can be linked: those with access to the target project, or for a new project, those not limited to selected projects, and the importer.",
+      }),
+  })
+  .openapi("ImportPeople");
+
 const importCountsSchema = z
   .object({
     columns: z.number().int(),
@@ -30,6 +56,10 @@ const importCountsSchema = z
       description: "Tasks that were assigned to a workspace member.",
     }),
     relations: z.number().int(),
+    attachments: z.number().int().optional().openapi({
+      description:
+        "Files copied into storage. Missing on imports from before attachments were imported.",
+    }),
   })
   .openapi("ImportCounts");
 
@@ -52,7 +82,10 @@ export const importRunSchema = z
   .object({
     id: z.string(),
     workspaceId: z.string(),
-    source: z.enum(IMPORT_SOURCE_IDS),
+    source: z.string().openapi({
+      description:
+        "Where the import came from: planka, plane, linear, jira, trello or kaneo, or plugin:<pluginId> for an import source a plugin adds.",
+    }),
     status: z.enum(IMPORT_RUN_STATUSES).openapi({
       description:
         "completed once every selected project was attempted, even if some failed; check each project's status. failed means the run itself stopped.",

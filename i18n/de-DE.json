@@ -2225,7 +2225,9 @@
 				"labels_one": "{{count, number}} Label",
 				"labels_other": "{{count, number}} Labels",
 				"tasks_one": "{{count, number}} Aufgabe",
-				"tasks_other": "{{count, number}} Aufgaben"
+				"tasks_other": "{{count, number}} Aufgaben",
+				"attachments_one": "{{count, number}} attachment",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"entry": {
 				"createProjectLink": "Deine Projekte importieren",
@@ -2324,7 +2326,13 @@
 				"membersNote": "Zugewiesene Personen werden anhand ihrer E-Mail-Adresse den Mitgliedern von {{workspace}} zugeordnet. Lade zuerst dein Team ein, damit die Aufgaben zugewiesen bleiben.",
 				"membersNoteTrello": "Zugewiesene Personen werden anhand ihrer E-Mail-Adresse, bei Trello auch anhand ihres vollständigen Namens, den Mitgliedern von {{workspace}} zugeordnet. Lade zuerst dein Team ein, damit die Aufgaben zugewiesen bleiben.",
 				"selectAll": "Alle auswählen",
-				"membersNoteJira": "Zugewiesene Personen werden anhand ihrer E-Mail-Adresse den Mitgliedern von {{workspace}} zugeordnet. Wenn Jira die E-Mail-Adresse ausblendet, wird der vollständige Name verwendet. Lade zuerst dein Team ein, damit die Aufgaben zugewiesen bleiben."
+				"membersNoteJira": "Zugewiesene Personen werden anhand ihrer E-Mail-Adresse den Mitgliedern von {{workspace}} zugeordnet. Wenn Jira die E-Mail-Adresse ausblendet, wird der vollständige Name verwendet. Lade zuerst dein Team ein, damit die Aufgaben zugewiesen bleiben.",
+				"targetNew": "New project",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
+				"linkPeopleLabel": "Link people to members",
+				"targetFor": "Import {{name}} into",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it."
 			},
 			"sources": {
 				"connect": "Verbinden",
@@ -2463,6 +2471,13 @@
 				"urlDescription": "Kopiere sie aus deinem Browser. Data Center wird ebenfalls unterstützt.",
 				"urlLabel": "URL der Jira-Website",
 				"urlPlaceholder": "https://deine-website.atlassian.net"
+			},
+			"people": {
+				"back": "Back to projects",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"title": "Match people"
 			}
 		},
 		"chatIntegrations": {

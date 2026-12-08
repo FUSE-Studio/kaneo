@@ -1,5 +1,5 @@
 import type { ImportConnectValues } from "@/components/import/connect-values";
-import type { ImportSourceId } from "@/components/import/import-source-definitions";
+import type { BuiltInImportSourceId } from "@/components/import/import-source-definitions";
 import type { ImportConnection } from "@/fetchers/import/list-import-source-projects";
 
 type BuildConnectionOptions = {
@@ -7,7 +7,7 @@ type BuildConnectionOptions = {
 };
 
 export function buildConnection(
-  source: ImportSourceId,
+  source: BuiltInImportSourceId,
   values: ImportConnectValues,
   { serverHasTrelloKey }: BuildConnectionOptions,
 ): ImportConnection | null {

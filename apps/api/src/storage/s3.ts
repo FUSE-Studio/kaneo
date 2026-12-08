@@ -55,7 +55,7 @@ type StorageConfig = {
   presignTtlSeconds: number;
 };
 
-type TaskImageUploadContext = {
+export type TaskImageUploadContext = {
   workspaceId: string;
   projectId: string;
   taskId: string;
@@ -191,7 +191,7 @@ function getStorageConfig(): StorageConfig {
   };
 }
 
-function getMaxImageUploadBytes() {
+export function getMaxImageUploadBytes() {
   return parsePositiveInt(
     process.env.S3_MAX_IMAGE_UPLOAD_BYTES,
     DEFAULT_MAX_IMAGE_UPLOAD_BYTES,
@@ -608,6 +608,29 @@ export async function copyTaskAssetObject({
   );
 
   return key;
+}
+
+/** The storage key for a task file the server uploads itself, with the configured key prefix. */
+export function buildTaskAssetKey(context: TaskImageUploadContext): string {
+  return applyKeyPrefix(getStorageConfig().keyPrefix, buildObjectKey(context));
+}
+
+export async function putStorageObject(
+  key: string,
+  body: Uint8Array,
+  contentType: string,
+): Promise<void> {
+  const config = getStorageConfig();
+  const client = getClient(config);
+  await client.send(
+    new PutObjectCommand({
+      Bucket: config.bucket,
+      Key: key,
+      Body: body,
+      ContentType: contentType,
+      ContentLength: body.byteLength,
+    }),
+  );
 }
 
 export async function deleteS3Object(key: string): Promise<void> {

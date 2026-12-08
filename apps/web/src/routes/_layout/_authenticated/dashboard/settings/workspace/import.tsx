@@ -2,10 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ImportFlow } from "@/components/import/import-flow";
 import { ImportNotAllowed } from "@/components/import/import-not-allowed";
-import {
-  type ImportSourceId,
-  isImportSourceId,
-} from "@/components/import/import-source-definitions";
+import type { ImportSourceId } from "@/components/import/import-source-definitions";
+import { isImportSourceId } from "@/components/import/is-import-source-id";
 import PageTitle from "@/components/page-title";
 import { Spinner } from "@/components/ui/spinner";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";

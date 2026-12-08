@@ -6,11 +6,14 @@ import {
 
 const LIST_TIMEOUT_MS = 90_000;
 
-async function listSourceProjects(connection: ImportConnectionInput) {
-  const opened = await openImportSource(
-    connection,
-    AbortSignal.timeout(LIST_TIMEOUT_MS),
-  );
+async function listSourceProjects(
+  connection: ImportConnectionInput,
+  workspaceId: string,
+) {
+  const opened = await openImportSource(connection, {
+    workspaceId,
+    signal: AbortSignal.timeout(LIST_TIMEOUT_MS),
+  });
 
   try {
     const projects = await opened.source.listProjects();

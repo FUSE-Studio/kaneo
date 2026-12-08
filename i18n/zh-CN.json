@@ -2205,7 +2205,8 @@
 				"columns_other": "{{count, number}} 列",
 				"comments_other": "{{count, number}} 条评论",
 				"labels_other": "{{count, number}} 个标签",
-				"tasks_other": "{{count, number}} 个任务"
+				"tasks_other": "{{count, number}} 个任务",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"entry": {
 				"createProjectLink": "导入你的项目",
@@ -2301,7 +2302,13 @@
 				"membersNote": "负责人按邮箱与 {{workspace}} 的成员对应。建议先邀请团队成员，这样任务能保留负责人。",
 				"membersNoteTrello": "负责人按邮箱与 {{workspace}} 的成员对应，Trello 也可以按姓名匹配。建议先邀请团队成员，这样任务能保留负责人。",
 				"selectAll": "全选",
-				"membersNoteJira": "负责人按邮箱与 {{workspace}} 的成员对应，Jira 隐藏邮箱时按姓名匹配。建议先邀请团队成员，这样任务能保留负责人。"
+				"membersNoteJira": "负责人按邮箱与 {{workspace}} 的成员对应，Jira 隐藏邮箱时按姓名匹配。建议先邀请团队成员，这样任务能保留负责人。",
+				"targetNew": "New project",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
+				"linkPeopleLabel": "Link people to members",
+				"targetFor": "Import {{name}} into",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it."
 			},
 			"sources": {
 				"connect": "连接",
@@ -2421,6 +2428,13 @@
 				"urlDescription": "从浏览器地址栏复制即可，Data Center 也可以。",
 				"urlLabel": "Jira 站点地址",
 				"urlPlaceholder": "https://your-site.atlassian.net"
+			},
+			"people": {
+				"back": "Back to projects",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"title": "Match people"
 			}
 		},
 		"chatIntegrations": {

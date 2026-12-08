@@ -49,11 +49,11 @@ RUN pnpm run build
 WORKDIR /app/packages/permissions
 RUN pnpm run build
 
-# Build importers package
-WORKDIR /app/packages/importers
+# Build the plugin SDK, then importers, which uses its types
+WORKDIR /app/packages/plugin-sdk
 RUN pnpm run build
 
-WORKDIR /app/packages/plugin-sdk
+WORKDIR /app/packages/importers
 RUN pnpm run build
 
 WORKDIR /app/plugins/gantt

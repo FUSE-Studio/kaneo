@@ -2245,7 +2245,10 @@
 				"labels_other": "{{count, number}} labels",
 				"tasks_many": "{{count, number}} tâches",
 				"tasks_one": "{{count, number}} tâche",
-				"tasks_other": "{{count, number}} tâches"
+				"tasks_other": "{{count, number}} tâches",
+				"attachments_many": "{{count, number}} attachments",
+				"attachments_one": "{{count, number}} attachment",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"entry": {
 				"createProjectLink": "Importez vos projets",
@@ -2347,7 +2350,13 @@
 				"membersNote": "Les personnes assignées sont associées aux membres de {{workspace}} par e-mail. Invitez d'abord votre équipe pour conserver les assignations des tâches.",
 				"membersNoteTrello": "Les personnes assignées sont associées aux membres de {{workspace}} par e-mail, ou par nom complet pour Trello. Invitez d'abord votre équipe pour conserver les assignations des tâches.",
 				"selectAll": "Tout sélectionner",
-				"membersNoteJira": "Les personnes assignées sont associées aux membres de {{workspace}} par e-mail, ou par nom complet lorsque Jira masque l'e-mail. Invitez d'abord votre équipe pour conserver les assignations des tâches."
+				"membersNoteJira": "Les personnes assignées sont associées aux membres de {{workspace}} par e-mail, ou par nom complet lorsque Jira masque l'e-mail. Invitez d'abord votre équipe pour conserver les assignations des tâches.",
+				"targetNew": "New project",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
+				"linkPeopleLabel": "Link people to members",
+				"targetFor": "Import {{name}} into",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it."
 			},
 			"sources": {
 				"connect": "Connecter",
@@ -2505,6 +2514,13 @@
 				"urlDescription": "Copiez-la depuis votre navigateur. Data Center est également pris en charge.",
 				"urlLabel": "URL du site Jira",
 				"urlPlaceholder": "https://your-site.atlassian.net"
+			},
+			"people": {
+				"back": "Back to projects",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"title": "Match people"
 			}
 		},
 		"chatIntegrations": {
