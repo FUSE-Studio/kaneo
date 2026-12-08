@@ -19,6 +19,14 @@ const PROGRAMMING_ERRORS = new Set([
   "ReferenceError",
 ]);
 
+/** A bug or bad output in the source's code rather than an answer from the service: worth a log line. */
+export function isUnexpectedImportError(error: unknown): boolean {
+  if (!(error instanceof Error)) return true;
+  return (
+    PROGRAMMING_ERRORS.has(error.name) || error.name === "PluginOutputError"
+  );
+}
+
 function errorName(error: unknown) {
   return error instanceof Error || error instanceof DOMException
     ? error.name
@@ -112,6 +120,10 @@ export function describeImportError(
 
   const httpStatus = sourceHttpStatus(error);
   if (httpStatus !== null) return describeHttpStatus(httpStatus, context);
+
+  if (error instanceof Error && error.name === "PluginOutputError") {
+    return { status: 502, message: error.message };
+  }
 
   if (error instanceof Error && !PROGRAMMING_ERRORS.has(error.name)) {
     const message = sanitizeImportMessage(error.message, context.secrets);

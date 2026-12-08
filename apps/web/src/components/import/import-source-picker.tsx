@@ -1,10 +1,15 @@
 import { useTranslation } from "react-i18next";
-import { IMPORT_SOURCES } from "@/components/import/import-source-definitions";
 import { ImportSourceRow } from "@/components/import/import-source-row";
+import { useImportSources } from "@/components/import/use-import-sources";
 import { SettingsSectionHeader } from "@/components/settings/settings-section-header";
 
-export function ImportSourcePicker() {
+type ImportSourcePickerProps = {
+  workspaceId: string;
+};
+
+export function ImportSourcePicker({ workspaceId }: ImportSourcePickerProps) {
   const { t } = useTranslation();
+  const { sources } = useImportSources(workspaceId);
 
   return (
     <section className="space-y-3">
@@ -13,7 +18,7 @@ export function ImportSourcePicker() {
         description={t("settings:workspaceImport.sources.description")}
       />
       <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-        {IMPORT_SOURCES.map((source) => (
+        {sources.map((source) => (
           <ImportSourceRow key={source.id} source={source} />
         ))}
       </ul>

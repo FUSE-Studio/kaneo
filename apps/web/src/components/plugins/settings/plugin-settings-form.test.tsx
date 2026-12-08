@@ -35,6 +35,7 @@ it("removes a saved replacement secret from the form even when its public state 
     official: false,
     settings: { token: { type: "secret", label: "Token" } },
     web: null,
+    importSource: null,
     workspace,
   };
   mutateAsync.mockResolvedValue(workspace);

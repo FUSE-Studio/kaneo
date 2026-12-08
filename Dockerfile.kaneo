@@ -42,10 +42,10 @@ RUN pnpm run build
 WORKDIR /app/packages/permissions
 RUN pnpm run build
 
-WORKDIR /app/packages/importers
+WORKDIR /app/packages/plugin-sdk
 RUN pnpm run build
 
-WORKDIR /app/packages/plugin-sdk
+WORKDIR /app/packages/importers
 RUN pnpm run build
 
 WORKDIR /app/plugins/gantt

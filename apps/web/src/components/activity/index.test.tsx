@@ -11,6 +11,10 @@ vi.mock("@/hooks/queries/workspace/use-active-workspace", () => ({
   default: () => ({ data: { id: "workspace-1" } }),
 }));
 
+vi.mock("@/hooks/queries/plugin/use-get-plugins", () => ({
+  useGetPlugins: () => ({ data: undefined }),
+}));
+
 vi.mock("@/hooks/queries/workspace-users/use-get-workspace-users", () => ({
   default: () => ({
     data: [

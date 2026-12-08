@@ -21,7 +21,7 @@ export function ImportOverview({
         workspace: workspaceName,
       })}
     >
-      <ImportSourcePicker />
+      <ImportSourcePicker workspaceId={workspaceId} />
       <ImportRunHistory workspaceId={workspaceId} />
     </SettingsPage>
   );

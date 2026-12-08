@@ -3,6 +3,10 @@ import type {
   PluginEventName,
   SettingsSchema,
 } from "@kaneo/plugin-sdk";
+import type {
+  ImportFields,
+  ImportSourceConfig,
+} from "@kaneo/plugin-sdk/server";
 import type { PluginWebAssets } from "@kaneo/plugin-loader";
 import type { Hono } from "hono";
 import type { BaseVariables } from "../openapi";
@@ -22,6 +26,7 @@ export type PluginServerRuntime = {
   routes: PluginRoutesApp;
   webhooks: Hono;
   handlers: PluginEventHandlers;
+  importSource: ImportSourceConfig<ImportFields> | null;
 };
 
 export type LoadedPlugin = {

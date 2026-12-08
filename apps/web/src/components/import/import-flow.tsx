@@ -1,12 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
-import {
-  getImportSource,
-  type ImportSourceId,
-} from "@/components/import/import-source-definitions";
+import type { ImportSourceId } from "@/components/import/import-source-definitions";
 import { ImportOverview } from "@/components/import/import-overview";
 import { ImportRunView } from "@/components/import/import-run-view";
 import { ImportSourceFlow } from "@/components/import/import-source-flow";
 import { useFocusHeadingOnChange } from "@/components/import/use-focus-heading-on-change";
+import { useImportSources } from "@/components/import/use-import-sources";
+import { Spinner } from "@/components/ui/spinner";
 
 type ImportFlowProps = {
   source?: ImportSourceId;
@@ -22,6 +21,10 @@ export function ImportFlow({
   workspaceName,
 }: ImportFlowProps) {
   const navigate = useNavigate();
+  const { sources, isPending } = useImportSources(workspaceId);
+  const definition = source
+    ? sources.find((candidate) => candidate.id === source)
+    : undefined;
   const view = runId
     ? `run:${runId}`
     : source
@@ -48,10 +51,14 @@ export function ImportFlow({
           runId={runId}
           onOverview={showOverview}
         />
-      ) : source ? (
+      ) : source && !definition && isPending ? (
+        <div className="flex h-60 items-center justify-center">
+          <Spinner />
+        </div>
+      ) : definition ? (
         <ImportSourceFlow
-          key={source}
-          source={getImportSource(source)}
+          key={definition.id}
+          source={definition}
           workspaceId={workspaceId}
           workspaceName={workspaceName}
           onCancel={showOverview}

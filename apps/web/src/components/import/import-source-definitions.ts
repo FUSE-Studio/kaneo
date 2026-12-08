@@ -1,3 +1,4 @@
+import type { ImportChoices, ImportFields } from "@kaneo/plugin-sdk";
 import type { ComponentType } from "react";
 import type { ImportUnit } from "@/components/import/import-unit-copy";
 import { JiraLogo } from "@/components/import/source-logos/jira-logo";
@@ -9,10 +10,19 @@ import type { SourceLogoProps } from "@/components/import/source-logos/source-lo
 import { TrelloLogo } from "@/components/import/source-logos/trello-logo";
 import type { ImportConnection } from "@/fetchers/import/list-import-source-projects";
 
-export type ImportSourceId = ImportConnection["source"];
+export type BuiltInImportSourceId = Exclude<
+  ImportConnection["source"],
+  "plugin"
+>;
 
-export type ImportSourceDefinition = {
-  id: ImportSourceId;
+/** A source a plugin adds is identified by its plugin, as on the import run. */
+export type PluginImportSourceId = `plugin:${string}`;
+
+export type ImportSourceId = BuiltInImportSourceId | PluginImportSourceId;
+
+export type BuiltInImportSource = {
+  kind: "built-in";
+  id: BuiltInImportSourceId;
   name: string;
   pickerNameKey?: string;
   Logo: ComponentType<SourceLogoProps>;
@@ -21,8 +31,26 @@ export type ImportSourceDefinition = {
   unit: ImportUnit;
 };
 
-export const IMPORT_SOURCES: ImportSourceDefinition[] = [
+export type PluginImportSourceDefinition = {
+  kind: "plugin";
+  id: PluginImportSourceId;
+  pluginId: string;
+  name: string;
+  Logo: ComponentType<SourceLogoProps>;
+  description: string | null;
+  intro: string | null;
+  unit: ImportUnit;
+  fields: ImportFields;
+  choices: ImportChoices;
+};
+
+export type ImportSourceDefinition =
+  | BuiltInImportSource
+  | PluginImportSourceDefinition;
+
+export const IMPORT_SOURCES: BuiltInImportSource[] = [
   {
+    kind: "built-in",
     id: "linear",
     name: "Linear",
     Logo: LinearLogo,
@@ -31,6 +59,7 @@ export const IMPORT_SOURCES: ImportSourceDefinition[] = [
     unit: "team",
   },
   {
+    kind: "built-in",
     id: "jira",
     name: "Jira",
     Logo: JiraLogo,
@@ -39,6 +68,7 @@ export const IMPORT_SOURCES: ImportSourceDefinition[] = [
     unit: "project",
   },
   {
+    kind: "built-in",
     id: "trello",
     name: "Trello",
     Logo: TrelloLogo,
@@ -47,6 +77,7 @@ export const IMPORT_SOURCES: ImportSourceDefinition[] = [
     unit: "board",
   },
   {
+    kind: "built-in",
     id: "plane",
     name: "Plane",
     Logo: PlaneLogo,
@@ -55,6 +86,7 @@ export const IMPORT_SOURCES: ImportSourceDefinition[] = [
     unit: "project",
   },
   {
+    kind: "built-in",
     id: "planka",
     name: "PLANKA",
     Logo: PlankaLogo,
@@ -63,6 +95,7 @@ export const IMPORT_SOURCES: ImportSourceDefinition[] = [
     unit: "board",
   },
   {
+    kind: "built-in",
     id: "kaneo",
     name: "Kaneo",
     pickerNameKey: "settings:workspaceImport.sources.kaneo.pickerName",
@@ -72,15 +105,3 @@ export const IMPORT_SOURCES: ImportSourceDefinition[] = [
     unit: "project",
   },
 ];
-
-export function isImportSourceId(value: unknown): value is ImportSourceId {
-  return IMPORT_SOURCES.some((source) => source.id === value);
-}
-
-export function getImportSource(id: ImportSourceId): ImportSourceDefinition {
-  const source = IMPORT_SOURCES.find((candidate) => candidate.id === id);
-  if (!source) {
-    throw new Error(`Unknown import source: ${id}`);
-  }
-  return source;
-}

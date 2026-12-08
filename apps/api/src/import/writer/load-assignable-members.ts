@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import type db from "../../database";
 import { userTable, workspaceUserTable } from "../../database/schema";
 import { filterUsersWithProjectAccess } from "../../project-access/filter-users-with-project-access";
-import type { AssignableMember } from "./match-assignees";
+import type { AssignableMember } from "./member-lookup";
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 

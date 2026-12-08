@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ImportRunStatusBadge } from "@/components/import/import-run-status-badge";
-import { getImportSource } from "@/components/import/import-source-definitions";
+import { importSourceForRun } from "@/components/import/import-source-for-run";
+import { useImportSources } from "@/components/import/use-import-sources";
 import { ImportSourceLogoTile } from "@/components/import/import-source-logo-tile";
 import { IMPORT_UNIT_COPY } from "@/components/import/import-unit-copy";
 import type { ImportRun } from "@/fetchers/import/get-import-run";
@@ -14,7 +15,8 @@ type ImportRunHistoryRowProps = {
 
 export function ImportRunHistoryRow({ run }: ImportRunHistoryRowProps) {
   const { t } = useTranslation();
-  const source = getImportSource(run.source);
+  const { sources } = useImportSources(run.workspaceId);
+  const source = importSourceForRun(sources, run.source);
 
   return (
     <li>

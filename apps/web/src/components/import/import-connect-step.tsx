@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { CONNECT_FORMS } from "@/components/import/connect-forms/connect-form-registry";
+import { PluginConnectForm } from "@/components/import/connect-forms/plugin-connect-form";
 import type { ImportConnectValues } from "@/components/import/connect-values";
 import type { ImportSourceDefinition } from "@/components/import/import-source-definitions";
+import { importSourceText } from "@/components/import/import-source-text";
 import { ImportStepLayout } from "@/components/import/import-step-layout";
 import { SettingsSectionHeader } from "@/components/settings/settings-section-header";
 import { Button } from "@/components/ui/button";
@@ -30,7 +32,8 @@ export function ImportConnectStep({
   onCancel,
 }: ImportConnectStepProps) {
   const { t } = useTranslation();
-  const Form = CONNECT_FORMS[source.id];
+  const BuiltInForm =
+    source.kind === "built-in" ? CONNECT_FORMS[source.id] : null;
 
   return (
     <ImportStepLayout
@@ -41,7 +44,7 @@ export function ImportConnectStep({
       title={t("settings:workspaceImport.connect.title", {
         source: source.name,
       })}
-      description={t(source.introKey)}
+      description={importSourceText(source, t).intro}
     >
       <form
         noValidate
@@ -60,12 +63,22 @@ export function ImportConnectStep({
             },
           )}
         />
-        <Form
-          values={values}
-          onChange={onChange}
-          error={error}
-          trelloAuthorizeUrl={trelloAuthorizeUrl}
-        />
+        {source.kind === "plugin" ? (
+          <PluginConnectForm
+            pluginId={source.pluginId}
+            fields={source.fields}
+            values={values.credentials}
+            onChange={(credentials) => onChange({ credentials })}
+            error={error}
+          />
+        ) : BuiltInForm ? (
+          <BuiltInForm
+            values={values}
+            onChange={onChange}
+            error={error}
+            trelloAuthorizeUrl={trelloAuthorizeUrl}
+          />
+        ) : null}
         <div className="flex justify-end gap-2 pt-1">
           <Button variant="ghost" size="sm" onClick={onCancel}>
             {t("settings:workspaceImport.connect.cancel")}
