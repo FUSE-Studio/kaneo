@@ -1,6 +1,10 @@
 import type { ImportedPerson } from "@kaneo/importers";
+import type { PersonLink } from "./find-person-link";
+import type { AssignableMember } from "./member-lookup";
+import { normalizePerson } from "./normalize-person";
+import { createPersonResolver } from "./person-resolver";
 
-export type AssignableMember = { id: string; name: string; email: string };
+// Kept here for the people step, which imported them from this module.
 
 export type AssigneeMatcher = {
   match(person: ImportedPerson | undefined): string | null;
@@ -8,10 +12,6 @@ export type AssigneeMatcher = {
 };
 
 const LISTED_NAMES = 5;
-
-function normalize(value: string | null | undefined) {
-  return value?.normalize("NFKC").trim().toLowerCase() ?? "";
-}
 
 function displayName(person: ImportedPerson) {
   return person.name?.trim() || person.email?.trim() || "someone";
@@ -39,32 +39,23 @@ export function unmatchedAssigneeWarning(
 
 export function createAssigneeMatcher(
   members: readonly AssignableMember[],
+  links: readonly PersonLink[] = [],
 ): AssigneeMatcher {
-  const byEmail = new Map<string, string>();
-  const byName = new Map<string, string | null>();
-  for (const member of members) {
-    const email = normalize(member.email);
-    if (email) byEmail.set(email, member.id);
-    const name = normalize(member.name);
-    if (name) byName.set(name, byName.has(name) ? null : member.id);
-  }
-
+  const resolve = createPersonResolver(members, links, true);
   let unmatchedTasks = 0;
   const unmatchedNames = new Map<string, string>();
 
-  function find(person: ImportedPerson) {
-    const email = normalize(person.email);
-    if (email) return byEmail.get(email) ?? null;
-    const name = normalize(person.name);
-    return name ? (byName.get(name) ?? null) : null;
-  }
-
   return {
     match(person) {
-      if (!person || (!normalize(person.email) && !normalize(person.name))) {
+      if (
+        !person ||
+        (!normalizePerson(person.email) && !normalizePerson(person.name))
+      ) {
         return null;
       }
-      const userId = find(person);
+      const { link, userId } = resolve(person);
+      // Choosing "Don't link" leaves the task unassigned without a warning.
+      if (link?.userId === null) return null;
       if (!userId) {
         unmatchedTasks++;
         const name = displayName(person);

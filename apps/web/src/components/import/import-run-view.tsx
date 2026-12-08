@@ -6,10 +6,11 @@ import {
   getImportRunProgress,
 } from "@/components/import/get-import-run-progress";
 import { ImportRunCard } from "@/components/import/import-run-card";
-import { getImportSource } from "@/components/import/import-source-definitions";
+import { importSourceForRun } from "@/components/import/import-source-for-run";
 import { ImportStepLayout } from "@/components/import/import-step-layout";
 import { IMPORT_UNIT_COPY } from "@/components/import/import-unit-copy";
 import { useImportRunFinished } from "@/components/import/use-import-run-finished";
+import { useImportSources } from "@/components/import/use-import-sources";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -34,6 +35,7 @@ export function ImportRunView({
   onOverview,
 }: ImportRunViewProps) {
   const { t } = useTranslation();
+  const { sources } = useImportSources(workspaceId);
   const {
     data: run,
     error,
@@ -77,7 +79,7 @@ export function ImportRunView({
     );
   }
 
-  const source = getImportSource(run.source);
+  const source = importSourceForRun(sources, run.source);
   const copy = IMPORT_UNIT_COPY[source.unit];
   const running = run.status === "running";
   const progress = getImportRunProgress(run.projects);

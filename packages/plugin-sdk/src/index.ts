@@ -19,6 +19,11 @@ export type {
   PluginPackage,
 } from "./package/parse-plugin-package.js";
 export { PLUGIN_ID_PATTERN, derivePluginId } from "./package/plugin-id.js";
+export {
+  checkImportSource,
+  MAX_IMPORT_SOURCE_NAME_LENGTH,
+} from "./imports/check-import-source.js";
+export type * from "./imports/types.js";
 export { checkSettingsSchema } from "./settings/check-settings-schema.js";
 export { parseSettings } from "./settings/parse-settings.js";
 export { readSettings, toPublicSettings } from "./settings/read-settings.js";

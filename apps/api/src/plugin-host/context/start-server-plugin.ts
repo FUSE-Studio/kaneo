@@ -17,6 +17,7 @@ export async function startServerPlugin(
     routes: createPluginRoutesApp(plugin.id),
     webhooks: createPluginWebhooksApp(plugin.id),
     handlers: new Map(),
+    importSource: null,
   };
   await definition.setup(createServerContext(plugin, runtime));
   return runtime;

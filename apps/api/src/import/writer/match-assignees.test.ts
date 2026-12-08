@@ -53,6 +53,24 @@ describe("createAssigneeMatcher", () => {
   });
 });
 
+describe("createAssigneeMatcher with links", () => {
+  it("follows the importer's links before matching by email", () => {
+    const matcher = createAssigneeMatcher(members, [
+      { key: "asana-1", email: "ana@personal.test", userId: "u-bo" },
+      { key: "asana-2", name: "Cleo", userId: null },
+      { key: "asana-3", name: "Gone", userId: "u-left" },
+    ]);
+
+    expect(matcher.match({ key: "asana-1", email: "ana@personal.test" })).toBe(
+      "u-bo",
+    );
+    expect(matcher.match({ key: "asana-2", name: "Cleo" })).toBeNull();
+    expect(matcher.match({ key: "asana-3", name: "Gone" })).toBeNull();
+    expect(matcher.match({ email: "ana@example.com" })).toBe("u-ana");
+    expect(matcher.warning()).toContain("(Gone)");
+  });
+});
+
 describe("unmatchedAssigneeWarning", () => {
   it("uses the singular for one task", () => {
     expect(unmatchedAssigneeWarning(1, ["Ana"])).toBe(

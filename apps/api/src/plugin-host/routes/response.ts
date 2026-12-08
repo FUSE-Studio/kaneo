@@ -53,6 +53,27 @@ export const pluginSettingFieldSchema = z
   ])
   .openapi("PluginSettingField");
 
+const pluginImportSourceSchema = z
+  .object({
+    name: z.string(),
+    description: z.string().nullable(),
+    intro: z.string().nullable().openapi({
+      description: "Shown above the connect form.",
+    }),
+    unit: z.enum(["project", "board", "team"]).openapi({
+      description: "What one item in the source is called.",
+    }),
+    fields: z.record(z.string(), pluginSettingFieldSchema).openapi({
+      description:
+        "The connect form's fields, sent as credentials to listImportSourceProjects and startImportRun. Only text and secret fields are used.",
+    }),
+    choices: z.record(z.string(), pluginSettingFieldSchema).openapi({
+      description:
+        "Per-import choices shown next to the project list, sent as choices to startImportRun. Only boolean and select fields are used.",
+    }),
+  })
+  .openapi("PluginImportSource");
+
 export const workspacePluginStateSchema = z
   .object({
     enabled: z.boolean(),
@@ -89,6 +110,10 @@ export const pluginSchema = z
         description:
           "Web bundle paths, relative to the API base URL. Null when the plugin has no web entry.",
       }),
+    importSource: pluginImportSourceSchema.nullable().openapi({
+      description:
+        "The import source the plugin adds to Settings → Import. Null when it adds none.",
+    }),
     workspace: workspacePluginStateSchema.nullable().openapi({
       description: "Workspace state. Null unless workspaceId was given.",
     }),

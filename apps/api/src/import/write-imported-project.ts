@@ -1,51 +1,90 @@
-import type { ImportedProject, ImportSourceId } from "@kaneo/importers";
+import type { ImportedProject } from "@kaneo/importers";
+import { createId } from "@paralleldrive/cuid2";
 import { publishEvent } from "../events";
-import type { ImportCounts } from "./import-run-project";
+import { prepareImportContent } from "./attachments/prepare-import-content";
+import { discardStagedAttachments } from "./attachments/release-staged-attachments";
+import { emptyStagedAttachments } from "./attachments/staged-attachments";
+import type { ImportTarget } from "./target/resolve-import-target";
 import { createImportProject } from "./writer/create-import-project";
+import type { PersonLink } from "./writer/find-person-link";
+import {
+  type WrittenImportProject,
+  writeIntoExistingProject,
+} from "./writer/write-into-existing-project";
 import { writeProjectContent } from "./writer/write-project-content";
 
 export type WriteImportedProjectInput = {
   workspaceId: string;
   userId: string;
-  source: ImportSourceId;
+  source: string;
   project: ImportedProject;
   includeComments: boolean;
+  target: ImportTarget | null;
+  linkPeople: boolean;
+  people: readonly PersonLink[];
+  assetBaseUrl: string;
+  /** Stops copying attachments; what was copied is deleted. */
+  signal: AbortSignal;
+  onProgress?: (message: string) => void;
 };
 
-export type WrittenImportProject = {
-  projectId: string;
-  projectSlug: string;
-  counts: ImportCounts;
-  warnings: string[];
-};
+export async function writeImportedProject(
+  input: WriteImportedProjectInput,
+): Promise<WrittenImportProject> {
+  const { target } = input;
+  const projectId = target?.id ?? createId();
+  const attachments = emptyStagedAttachments();
 
-export async function writeImportedProject({
-  workspaceId,
-  userId,
-  source,
-  project,
-  includeComments,
-}: WriteImportedProjectInput): Promise<WrittenImportProject> {
-  const written = await createImportProject(
-    {
-      workspaceId,
-      name: project.name.trim() || "Untitled project",
-      userId,
-      preferredKey: project.key,
-    },
-    async (tx, created) => ({
-      projectId: created.id,
-      projectSlug: created.slug,
-      ...(await writeProjectContent(tx, {
-        projectId: created.id,
-        workspaceId,
-        userId,
-        source,
-        project,
-        includeComments,
-      })),
-    }),
-  );
+  let written: WrittenImportProject;
+  try {
+    const { project, taskIds } = await prepareImportContent(attachments, {
+      project: input.project,
+      workspaceId: input.workspaceId,
+      projectId,
+      assetBaseUrl: input.assetBaseUrl,
+      signal: input.signal,
+      onProgress: input.onProgress,
+    });
+    const content = {
+      workspaceId: input.workspaceId,
+      userId: input.userId,
+      source: input.source,
+      project,
+      includeComments: input.includeComments,
+      linkPeople: input.linkPeople,
+      people: input.people,
+      taskIds,
+      attachments,
+    };
+    written = target
+      ? await writeIntoExistingProject(target, content)
+      : await createImportProject(
+          {
+            id: projectId,
+            workspaceId: input.workspaceId,
+            name: project.name.trim() || "Untitled project",
+            userId: input.userId,
+            preferredKey: project.key,
+          },
+          async (tx, created) => ({
+            projectId: created.id,
+            projectSlug: created.slug,
+            ...(await writeProjectContent(tx, {
+              ...content,
+              projectId: created.id,
+              existing: false,
+            })),
+          }),
+        );
+  } catch (error) {
+    await discardStagedAttachments(attachments).catch((cleanup: unknown) => {
+      // The storage cleanup job removes them once their leases run out.
+      console.error("Failed to discard imported attachments", {
+        error: cleanup instanceof Error ? cleanup.name : typeof cleanup,
+      });
+    });
+    throw error;
+  }
 
   await publishEvent("project.updated", { projectId: written.projectId });
 

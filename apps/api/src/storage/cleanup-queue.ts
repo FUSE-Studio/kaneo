@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { HTTPException } from "hono/http-exception";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import db from "../database";
 import {
   assetTable,
@@ -10,20 +10,116 @@ import {
 } from "../database/schema";
 import { deleteS3Object } from "./s3";
 
+type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+const BATCH = 500;
+
+/** The lease the cleanup job respects before deleting a queued object. */
+export function storageLeaseName(objectKey: string): string {
+  return `storage-verification:${objectKey}`;
+}
+
+function batches<T>(items: readonly T[]): T[][] {
+  const result: T[][] = [];
+  for (let offset = 0; offset < items.length; offset += BATCH)
+    result.push(items.slice(offset, offset + BATCH));
+  return result;
+}
+
+/**
+ * Queues an object for cleanup under a lease, before it is uploaded: if the
+ * upload is never committed, the cleanup job deletes it once the lease ends.
+ */
+export async function reserveStorageObject(
+  objectKey: string,
+  owner: string,
+  ttlMs: number,
+): Promise<void> {
+  await withStorageObject(objectKey, async (tx) => {
+    await queueStorageCleanup(tx, [objectKey]);
+    const lease = {
+      name: storageLeaseName(objectKey),
+      owner,
+      expiresAt: new Date(Date.now() + ttlMs),
+    };
+    await tx
+      .insert(jobLeaseTable)
+      .values(lease)
+      .onConflictDoUpdate({ target: jobLeaseTable.name, set: lease });
+  });
+}
+
+/** Extends the owner's leases that have not run out yet. */
+export async function renewStorageLeases(
+  objectKeys: readonly string[],
+  owner: string,
+  ttlMs: number,
+): Promise<void> {
+  const expiresAt = new Date(Date.now() + ttlMs);
+  for (const batch of batches(objectKeys.map(storageLeaseName))) {
+    await db
+      .update(jobLeaseTable)
+      .set({ expiresAt })
+      .where(
+        and(
+          inArray(jobLeaseTable.name, batch),
+          eq(jobLeaseTable.owner, owner),
+          gt(jobLeaseTable.expiresAt, new Date()),
+        ),
+      );
+  }
+}
+
+/**
+ * Ends the owner's leases. With `unexpired`, only leases still running count,
+ * so a caller can tell whether the cleanup job may already have deleted an
+ * object. Returns how many leases were ended.
+ */
+export async function releaseStorageLeases(
+  tx: Pick<Transaction, "delete">,
+  objectKeys: readonly string[],
+  owner: string,
+  { unexpired = false }: { unexpired?: boolean } = {},
+): Promise<number> {
+  let released = 0;
+  for (const batch of batches(objectKeys.map(storageLeaseName))) {
+    const rows = await tx
+      .delete(jobLeaseTable)
+      .where(
+        and(
+          inArray(jobLeaseTable.name, batch),
+          eq(jobLeaseTable.owner, owner),
+          unexpired ? gt(jobLeaseTable.expiresAt, new Date()) : undefined,
+        ),
+      )
+      .returning({ name: jobLeaseTable.name });
+    released += rows.length;
+  }
+  return released;
+}
+
+/** Takes objects off the cleanup queue, once something references them. */
+export async function dequeueStorageCleanup(
+  tx: Pick<Transaction, "delete">,
+  objectKeys: readonly string[],
+): Promise<void> {
+  for (const batch of batches([...new Set(objectKeys)])) {
+    await tx
+      .delete(storageCleanupTable)
+      .where(inArray(storageCleanupTable.objectKey, batch));
+  }
+}
+
 export async function queueStorageCleanup(
   tx: Pick<typeof db, "insert">,
   keys: string[],
 ) {
   const uniqueKeys = [...new Set(keys)];
   if (!uniqueKeys.length) return;
-  for (let offset = 0; offset < uniqueKeys.length; offset += 500)
+  for (const batch of batches(uniqueKeys))
     await tx
       .insert(storageCleanupTable)
-      .values(
-        uniqueKeys
-          .slice(offset, offset + 500)
-          .map((objectKey) => ({ objectKey })),
-      )
+      .values(batch.map((objectKey) => ({ objectKey })))
       .onConflictDoNothing();
 }
 
@@ -51,7 +147,7 @@ export async function retryStorageCleanup(): Promise<{ degraded: boolean }> {
       });
       if (!queued) return;
       const verification = await tx.query.jobLeaseTable.findFirst({
-        where: eq(jobLeaseTable.name, `storage-verification:${item.objectKey}`),
+        where: eq(jobLeaseTable.name, storageLeaseName(item.objectKey)),
       });
       if (verification && verification.expiresAt > new Date()) return;
       const [asset] = await tx
@@ -122,7 +218,7 @@ export async function withVerifiedStorageObject<Verified, Result>(
     verified: Verified,
   ) => Promise<Result>,
 ): Promise<Result> {
-  const name = `storage-verification:${objectKey}`;
+  const name = storageLeaseName(objectKey);
   const owner = randomUUID();
   await withStorageObject(objectKey, async (tx) => {
     const current = await tx.query.jobLeaseTable.findFirst({

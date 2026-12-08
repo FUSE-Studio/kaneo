@@ -6844,10 +6844,28 @@
 								"back": {
 									"type": "string"
 								},
+								"targetNew": {
+									"type": "string"
+								},
+								"targetFor": {
+									"type": "string"
+								},
+								"targetHint": {
+									"type": "string"
+								},
+								"listingPeople": {
+									"type": "string"
+								},
 								"commentsLabel": {
 									"type": "string"
 								},
 								"commentsDescription": {
+									"type": "string"
+								},
+								"linkPeopleLabel": {
+									"type": "string"
+								},
+								"linkPeopleDescription": {
 									"type": "string"
 								},
 								"membersNote": {
@@ -6867,13 +6885,41 @@
 								"selectAll",
 								"clear",
 								"back",
+								"targetNew",
+								"targetFor",
+								"targetHint",
+								"listingPeople",
 								"commentsLabel",
 								"commentsDescription",
+								"linkPeopleLabel",
+								"linkPeopleDescription",
 								"membersNote",
 								"membersNoteTrello",
 								"membersNoteJira",
 								"inviteMembers"
 							]
+						},
+						"people": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"dontLink": {
+									"type": "string"
+								},
+								"note": {
+									"type": "string"
+								},
+								"back": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description", "dontLink", "note", "back"]
 						},
 						"units": {
 							"type": "object",
@@ -7347,6 +7393,24 @@
 								},
 								"comments_other": {
 									"type": "string"
+								},
+								"attachments_one": {
+									"type": "string"
+								},
+								"attachments_zero": {
+									"type": "string"
+								},
+								"attachments_two": {
+									"type": "string"
+								},
+								"attachments_few": {
+									"type": "string"
+								},
+								"attachments_many": {
+									"type": "string"
+								},
+								"attachments_other": {
+									"type": "string"
 								}
 							},
 							"required": []
@@ -7562,6 +7626,7 @@
 						"planka",
 						"kaneo",
 						"select",
+						"people",
 						"units",
 						"counts",
 						"run",

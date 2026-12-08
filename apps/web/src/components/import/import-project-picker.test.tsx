@@ -2,7 +2,12 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { ImportProjectPicker } from "@/components/import/import-project-picker";
-import { getImportSource } from "@/components/import/import-source-definitions";
+import {
+  IMPORT_SOURCES,
+  type ImportSourceDefinition,
+  type PluginImportSourceDefinition,
+} from "@/components/import/import-source-definitions";
+import { PluginSourceLogo } from "@/components/import/source-logos/plugin-source-logo";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -31,6 +36,10 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 
+vi.mock("@/hooks/queries/project/use-get-projects", () => ({
+  default: () => ({ data: [{ id: "web", name: "Website" }] }),
+}));
+
 afterEach(cleanup);
 
 const projects = [
@@ -38,10 +47,37 @@ const projects = [
   { id: "des", name: "Design" },
 ];
 
-function renderPicker(onStart = vi.fn()) {
+const pluginSource: PluginImportSourceDefinition = {
+  kind: "plugin",
+  id: "plugin:acme",
+  pluginId: "acme",
+  name: "Acme",
+  Logo: PluginSourceLogo,
+  description: null,
+  intro: null,
+  unit: "project",
+  fields: {},
+  choices: {
+    archived: { type: "boolean", label: "Archived tasks" },
+    completed: {
+      type: "select",
+      label: "Completed tasks",
+      options: [
+        { value: "all", label: "All" },
+        { value: "skip", label: "Skip" },
+      ],
+      default: "skip",
+    },
+  },
+};
+
+function renderPicker(
+  onStart = vi.fn(),
+  source: ImportSourceDefinition = IMPORT_SOURCES[0],
+) {
   render(
     <ImportProjectPicker
-      source={getImportSource("linear")}
+      source={source}
       workspaceId="ws1"
       workspaceName="Acme"
       projects={projects}
@@ -76,6 +112,9 @@ describe("ImportProjectPicker", () => {
     expect(onStart).toHaveBeenCalledWith({
       projectIds: ["eng"],
       includeComments: true,
+      linkPeople: true,
+      choices: {},
+      targets: {},
     });
   });
 
@@ -96,6 +135,9 @@ describe("ImportProjectPicker", () => {
     expect(onStart).toHaveBeenCalledWith({
       projectIds: ["eng", "des"],
       includeComments: false,
+      linkPeople: true,
+      choices: {},
+      targets: {},
     });
 
     fireEvent.click(
@@ -104,6 +146,38 @@ describe("ImportProjectPicker", () => {
       }),
     );
     expect(importButton(0)).toBeDisabled();
+  });
+
+  it("sends a plugin source's choices with their defaults", () => {
+    const onStart = renderPicker(vi.fn(), pluginSource);
+
+    fireEvent.click(screen.getByText("Engineering"));
+    fireEvent.click(screen.getByRole("switch", { name: "Archived tasks" }));
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "settings:workspaceImport.units.project.importButton:1",
+      }),
+    );
+
+    expect(onStart).toHaveBeenCalledWith({
+      projectIds: ["eng"],
+      includeComments: true,
+      linkPeople: true,
+      choices: { archived: true, completed: "skip" },
+      targets: {},
+    });
+  });
+
+  it("offers an import target only for picked projects", () => {
+    renderPicker();
+    const targetSelects = () =>
+      screen.queryAllByRole("combobox", {
+        name: "settings:workspaceImport.select.targetFor",
+      });
+
+    expect(targetSelects()).toHaveLength(0);
+    fireEvent.click(screen.getByText("Engineering"));
+    expect(targetSelects()).toHaveLength(1);
   });
 
   it("links to the members page in a new tab", () => {
