@@ -1232,6 +1232,9 @@ importers:
 
   packages/importers:
     dependencies:
+      '@kaneo/plugin-sdk':
+        specifier: workspace:*
+        version: link:../plugin-sdk
       turndown:
         specifier: ^7.2.4
         version: 7.2.4

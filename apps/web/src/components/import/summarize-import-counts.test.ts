@@ -56,6 +56,21 @@ describe("sumImportCounts", () => {
       comments: 2064,
       assignees: 60,
       relations: 8,
+      attachments: 0,
     });
+  });
+
+  it("counts attachments, and treats runs without them as none", () => {
+    expect(
+      sumImportCounts([
+        { status: "completed", counts: { ...counts, attachments: 3 } },
+        { status: "completed", counts },
+      ]).attachments,
+    ).toBe(3);
+    expect(
+      summarizeImportCounts({ ...counts, attachments: 2 }).map(
+        (part) => part.key,
+      ),
+    ).toContain("attachments");
   });
 });

@@ -207,6 +207,7 @@ A plugin without options calls `defineServer({ settings, setup })` instead.
 | `kaneo.settings(workspaceId)` | Read one workspace's settings, with defaults applied. |
 | `kaneo.enabledWorkspaces()` | List the IDs of workspaces that turned the plugin on. |
 | `kaneo.schedule(name, cron, run)` | Attempt a job on a UTC schedule, at most once per occurrence across API instances. |
+| `kaneo.importSource(config)` | Add a tool to import projects from in **Settings → Workspace → Import**. |
 
 Plugins work through this context and never through Kaneo's database tables. That keeps workspace permissions enforced and lets Kaneo change its schema without breaking plugins.
 
@@ -273,6 +274,53 @@ kaneo.schedule("hourly-cleanup", "0 * * * *", async () => {
   }
 });
 ```
+
+### Import sources
+
+`kaneo.importSource` adds a tool to **Settings → Workspace → Import**. You read projects from the tool; Kaneo shows the connect form, lists the projects, runs the import in the background, and writes the projects, tasks, labels, comments, and relations. Imported tasks keep their comment authors and dates and do not send notifications, as with Kaneo's own importers.
+
+```ts
+import { defineServer } from "@kaneo/plugin-sdk/server";
+
+export default defineServer({
+  setup(kaneo) {
+    kaneo.importSource({
+      name: "Acme",
+      description: "Projects, tasks and comments.",
+      unit: "project",
+      fields: {
+        apiToken: { type: "secret", label: "API token", required: true },
+      },
+      choices: {
+        archived: { type: "boolean", label: "Include archived tasks" },
+      },
+      async connect({ apiToken }, { fetch, signal }) {
+        const headers = { Authorization: `Bearer ${apiToken}` };
+        return {
+          async listProjects() {
+            const response = await fetch("https://acme.example/api/projects", {
+              headers,
+              signal,
+            });
+            return (await response.json()).map((project) => ({
+              id: project.id,
+              name: project.name,
+            }));
+          },
+          async readProject(projectId, { includeComments, choices, signal }) {
+            // choices.archived is a boolean, false unless the person turned it on.
+            // Return the project's columns, labels, tasks, and relations.
+          },
+        };
+      },
+    });
+  },
+});
+```
+
+The connect form uses `text` and `secret` [fields](/core/plugins/reference#settings-fields). `choices` are optional `boolean` and `select` fields shown with the project list, for decisions about one import rather than how to sign in. Values are only kept in memory while the import runs. Make every request with the `fetch` that `connect` receives: it refuses private network addresses and stops when the import times out or the server shuts down. Kaneo can't enforce this, so a request made with the global `fetch` gets none of that protection. The [import source reference](/core/plugins/reference#importsource) describes what `readProject` returns.
+
+The source only appears in workspaces where your plugin is on. Turning the plugin off doesn't stop an import that is already running. A plugin can add one import source.
 
 ### Settings
 

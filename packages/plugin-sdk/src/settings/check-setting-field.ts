@@ -43,8 +43,12 @@ function isFieldType(value: string): value is SettingField["type"] {
   return Object.hasOwn(PROPERTIES, value);
 }
 
-export function checkSettingField(key: string, field: unknown): string[] {
-  const name = `Setting "${key}"`;
+export function checkSettingField(
+  key: string,
+  field: unknown,
+  noun = "Setting",
+): string[] {
+  const name = `${noun} "${key}"`;
   if (!isRecord(field)) return [`${name} must be an object`];
   const { type } = field;
   if (typeof type !== "string") return [`${name} needs a type`];

@@ -12,6 +12,7 @@ type ImportStepLayoutProps = {
   source: ImportSourceDefinition;
   backLabel: string;
   onBack: () => void;
+  backDisabled?: boolean;
   current: ImportStepNumber;
   complete?: boolean;
   title: string;
@@ -23,6 +24,7 @@ export function ImportStepLayout({
   source,
   backLabel,
   onBack,
+  backDisabled,
   current,
   complete,
   title,
@@ -37,6 +39,7 @@ export function ImportStepLayout({
             variant="ghost"
             size="sm"
             className="-ms-2 text-muted-foreground hover:text-foreground"
+            disabled={backDisabled}
             onClick={onBack}
           >
             <ChevronLeft aria-hidden="true" />

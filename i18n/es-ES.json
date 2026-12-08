@@ -2246,7 +2246,10 @@
 				"labels_other": "{{count, number}} etiquetas",
 				"tasks_many": "{{count, number}} tareas",
 				"tasks_one": "{{count, number}} tarea",
-				"tasks_other": "{{count, number}} tareas"
+				"tasks_other": "{{count, number}} tareas",
+				"attachments_many": "{{count, number}} attachments",
+				"attachments_one": "{{count, number}} attachment",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"entry": {
 				"createProjectLink": "Importa tus proyectos",
@@ -2348,7 +2351,13 @@
 				"membersNote": "Los asignados se emparejan con los miembros de {{workspace}} por correo. Invita antes a tu equipo para que sus tareas sigan asignadas.",
 				"membersNoteTrello": "Los asignados se emparejan con los miembros de {{workspace}} por correo, o por nombre completo en Trello. Invita antes a tu equipo para que sus tareas sigan asignadas.",
 				"selectAll": "Seleccionar todo",
-				"membersNoteJira": "Los asignados se emparejan con los miembros de {{workspace}} por correo, o por nombre completo cuando Jira oculta el correo. Invita antes a tu equipo para que sus tareas sigan asignadas."
+				"membersNoteJira": "Los asignados se emparejan con los miembros de {{workspace}} por correo, o por nombre completo cuando Jira oculta el correo. Invita antes a tu equipo para que sus tareas sigan asignadas.",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
+				"linkPeopleLabel": "Link people to members",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
+				"targetFor": "Import {{name}} into",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it.",
+				"targetNew": "New project"
 			},
 			"sources": {
 				"connect": "Conectar",
@@ -2506,6 +2515,13 @@
 				"urlDescription": "Cópiala desde tu navegador. Data Center también funciona.",
 				"urlLabel": "URL del sitio de Jira",
 				"urlPlaceholder": "https://tu-sitio.atlassian.net"
+			},
+			"people": {
+				"back": "Back to projects",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"title": "Match people"
 			}
 		},
 		"chatIntegrations": {

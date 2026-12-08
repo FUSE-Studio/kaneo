@@ -1,48 +1,67 @@
+import type { ImportChoices } from "@kaneo/plugin-sdk";
 import { Link } from "@tanstack/react-router";
 import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { ImportChoiceRow } from "@/components/import/import-choice-row";
 import type { ImportSourceId } from "@/components/import/import-source-definitions";
+import { ImportSwitchRow } from "@/components/import/import-switch-row";
+import type { ImportChoiceValues } from "@/components/import/initial-import-choices";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 
 type ImportOptionsCardProps = {
   sourceId: ImportSourceId;
   workspaceId: string;
   workspaceName: string;
+  disabled?: boolean;
   includeComments: boolean;
   onIncludeCommentsChange: (includeComments: boolean) => void;
+  linkPeople: boolean;
+  onLinkPeopleChange: (linkPeople: boolean) => void;
+  choices: ImportChoices;
+  choiceValues: ImportChoiceValues;
+  onChoiceChange: (key: string, value: string | boolean) => void;
 };
 
 export function ImportOptionsCard({
   sourceId,
   workspaceId,
   workspaceName,
+  disabled,
   includeComments,
   onIncludeCommentsChange,
+  linkPeople,
+  onLinkPeopleChange,
+  choices,
+  choiceValues,
+  onChoiceChange,
 }: ImportOptionsCardProps) {
   const { t } = useTranslation();
 
   return (
     <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-      <div className="flex items-center justify-between gap-4 px-4 py-3.5">
-        <div className="min-w-0 space-y-0.5">
-          <p id="import-comments-label" className="font-medium text-sm">
-            {t("settings:workspaceImport.select.commentsLabel")}
-          </p>
-          <p
-            id="import-comments-description"
-            className="text-muted-foreground text-xs"
-          >
-            {t("settings:workspaceImport.select.commentsDescription")}
-          </p>
-        </div>
-        <Switch
-          checked={includeComments}
-          onCheckedChange={onIncludeCommentsChange}
-          aria-labelledby="import-comments-label"
-          aria-describedby="import-comments-description"
+      <ImportSwitchRow
+        label={t("settings:workspaceImport.select.commentsLabel")}
+        description={t("settings:workspaceImport.select.commentsDescription")}
+        checked={includeComments}
+        disabled={disabled}
+        onCheckedChange={onIncludeCommentsChange}
+      />
+      <ImportSwitchRow
+        label={t("settings:workspaceImport.select.linkPeopleLabel")}
+        description={t("settings:workspaceImport.select.linkPeopleDescription")}
+        checked={linkPeople}
+        disabled={disabled}
+        onCheckedChange={onLinkPeopleChange}
+      />
+      {Object.entries(choices).map(([key, choice]) => (
+        <ImportChoiceRow
+          key={key}
+          choice={choice}
+          value={choiceValues[key]}
+          disabled={disabled}
+          onChange={(value) => onChoiceChange(key, value)}
         />
-      </div>
+      ))}
       <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <Users

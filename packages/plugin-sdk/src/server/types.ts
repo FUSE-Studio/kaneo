@@ -1,5 +1,11 @@
 import type { Hono, MiddlewareHandler } from "hono";
 import type { PluginEvent, PluginEventName } from "../events/types.js";
+import type {
+  ImportChoice,
+  ImportChoices,
+  ImportFields,
+  ImportSourceConfig,
+} from "../imports/types.js";
 import type { SettingsSchema, SettingsValues } from "../settings/types.js";
 
 export type PluginVariables = {
@@ -72,6 +78,12 @@ export type ServerContext<Options, Settings extends SettingsSchema> = {
   settings(workspaceId: string): Promise<SettingsValues<Settings>>;
   enabledWorkspaces(): Promise<string[]>;
   schedule(name: string, cron: string, run: () => void | Promise<void>): void;
+  importSource<
+    const Fields extends ImportFields,
+    const Choices extends ImportChoices = Record<never, ImportChoice>,
+  >(
+    config: ImportSourceConfig<Fields, Choices>,
+  ): void;
 };
 
 export type ServerPluginConfig<Options, Settings extends SettingsSchema> = {

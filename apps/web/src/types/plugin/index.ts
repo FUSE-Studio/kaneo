@@ -1,4 +1,9 @@
-import type { SettingsSchema } from "@kaneo/plugin-sdk";
+import type {
+  ImportChoices,
+  ImportFields,
+  ImportUnit,
+  SettingsSchema,
+} from "@kaneo/plugin-sdk";
 
 export type PluginWebAssets = {
   entry: string;
@@ -11,6 +16,15 @@ export type PluginWorkspaceState = {
   configuredSecrets: string[];
 };
 
+export type PluginImportSource = {
+  name: string;
+  description: string | null;
+  intro: string | null;
+  unit: ImportUnit;
+  fields: ImportFields;
+  choices: ImportChoices;
+};
+
 export type InstalledPlugin = {
   id: string;
   name: string;
@@ -20,6 +34,7 @@ export type InstalledPlugin = {
   official: boolean;
   settings: SettingsSchema;
   web: PluginWebAssets | null;
+  importSource: PluginImportSource | null;
   workspace: PluginWorkspaceState | null;
 };
 

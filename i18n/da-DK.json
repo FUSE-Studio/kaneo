@@ -1741,7 +1741,13 @@
 				"membersNote": "Ansvarlige matches med medlemmer af {{workspace}} ud fra e-mail. Invitér dit team først, så deres opgaver forbliver tildelt.",
 				"membersNoteTrello": "Ansvarlige matches med medlemmer af {{workspace}} ud fra e-mail eller ud fra fulde navn for Trello. Invitér dit team først, så deres opgaver forbliver tildelt.",
 				"membersNoteJira": "Ansvarlige matches med medlemmer af {{workspace}} ud fra e-mail eller ud fra fulde navn, når Jira skjuler e-mailen. Invitér dit team først, så deres opgaver forbliver tildelt.",
-				"inviteMembers": "Invitér medlemmer"
+				"inviteMembers": "Invitér medlemmer",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
+				"linkPeopleLabel": "Link people to members",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
+				"targetFor": "Import {{name}} into",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it.",
+				"targetNew": "New project"
 			},
 			"units": {
 				"team": {
@@ -1810,7 +1816,9 @@
 				"labels_one": "{{count, number}} etiket",
 				"labels_other": "{{count, number}} etiketter",
 				"comments_one": "{{count, number}} kommentar",
-				"comments_other": "{{count, number}} kommentarer"
+				"comments_other": "{{count, number}} kommentarer",
+				"attachments_one": "{{count, number}} attachment",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"run": {
 				"importingTitle": "Importerer fra {{source}}",
@@ -1852,6 +1860,13 @@
 				"projectsEmpty": "Importér fra et andet værktøj",
 				"createProjectPrompt": "Flytter du fra Jira, Linear, Trello eller Plane?",
 				"createProjectLink": "Importér dine projekter"
+			},
+			"people": {
+				"back": "Back to projects",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"title": "Match people"
 			}
 		},
 		"projectGeneral": {

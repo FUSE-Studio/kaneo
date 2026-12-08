@@ -1,4 +1,5 @@
 import {
+  checkImportSource,
   PLUGIN_EVENT_NAMES,
   type PluginEvent,
   type PluginEventName,
@@ -59,5 +60,15 @@ export function createServerContext(
     enabledWorkspaces: () => listEnabledWorkspaceIds(plugin),
     schedule: (name, cron, run) =>
       schedulePluginJob(plugin.id, name, cron, run, log),
+    importSource(config) {
+      if (runtime.importSource) {
+        throw new Error("A plugin can register only one import source.");
+      }
+      const issues = checkImportSource(config);
+      if (issues.length > 0) {
+        throw new Error(`Invalid import source: ${issues.join("; ")}.`);
+      }
+      runtime.importSource = config;
+    },
   };
 }

@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/tooltip";
 import useDeleteComment from "@/hooks/mutations/comment/use-delete-comment";
 import useUpdateComment from "@/hooks/mutations/comment/use-update-comment";
+import { externalSourceName } from "@/components/activity/external-source-name";
 import { formatDateTime, formatRelativeTime } from "@/lib/format";
 import { getInitials } from "@/lib/get-initials";
 import { toast } from "@/lib/toast";
@@ -58,6 +59,8 @@ type CommentCardProps = {
   importedBy?: string;
   externalSource?: string | null;
   externalUrl?: string | null;
+  /** The source's display name, when the caller can resolve plugin sources. */
+  sourceName?: string | null;
 };
 
 export default function CommentCard({
@@ -69,6 +72,7 @@ export default function CommentCard({
   externalSource,
   externalUrl,
   importedBy,
+  sourceName: sourceNameProp,
 }: CommentCardProps) {
   const { t } = useTranslation();
   const { user: currentUser } = useAuth();
@@ -81,21 +85,7 @@ export default function CommentCard({
 
   const canEdit = currentUser?.id === user?.id;
   const forge = forgeOf(externalSource);
-  const sourceName = forge
-    ? forge.name
-    : externalSource === "planka"
-      ? "Planka"
-      : externalSource === "trello"
-        ? "Trello"
-        : externalSource === "jira"
-          ? "Jira"
-          : externalSource === "plane"
-            ? "Plane"
-            : externalSource === "linear"
-              ? "Linear"
-              : externalSource === "kaneo"
-                ? "Kaneo"
-                : externalSource;
+  const sourceName = sourceNameProp ?? externalSourceName(externalSource);
   // Gitea and GitLab profile URLs depend on the instance.
   const githubProfileUrl =
     forge?.name === "GitHub" && user?.name

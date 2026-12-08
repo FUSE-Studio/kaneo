@@ -63,6 +63,7 @@ describe("toPluginSummary", () => {
   it("returns asset paths relative to the API base without operator options", () => {
     const summary = toPluginSummary(plugin, null);
     expect(summary).toEqual({
+      importSource: null,
       id: "progress",
       name: "Task progress",
       packageName: "kaneo-plugin-progress",
@@ -81,5 +82,34 @@ describe("toPluginSummary", () => {
 
   it("returns null web paths for server-only plugins", () => {
     expect(toPluginSummary({ ...plugin, web: null }, null).web).toBeNull();
+  });
+
+  it("describes an import source without its connect function, with defaults filled in", () => {
+    const fields = { token: { type: "secret", label: "Token" } } as const;
+    const summary = toPluginSummary(
+      {
+        ...plugin,
+        server: {
+          routes: {} as never,
+          webhooks: {} as never,
+          handlers: new Map(),
+          importSource: {
+            name: "Acme",
+            fields,
+            connect: async () => ({}) as never,
+          },
+        },
+      },
+      null,
+    );
+
+    expect(summary.importSource).toEqual({
+      name: "Acme",
+      description: null,
+      intro: null,
+      unit: "project",
+      fields,
+      choices: {},
+    });
   });
 });

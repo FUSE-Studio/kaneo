@@ -26,6 +26,7 @@ export function loadedPluginsFixture(
       official: false,
       settings: {},
       web: { entry: `/plugins/${id}/assets/index.js`, styles: null },
+      importSource: null,
       workspace: { enabled, settings: {}, configuredSecrets: [] },
     }),
   );

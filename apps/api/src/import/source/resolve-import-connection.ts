@@ -1,6 +1,6 @@
 import type { ImportConnection } from "@kaneo/importers";
 import { HTTPException } from "hono/http-exception";
-import type { ImportConnectionInput } from "../schema";
+import type { BuiltInImportConnectionInput } from "../schema";
 import { trelloApiKeyFromEnv } from "./trello-api-key";
 
 export type ResolvedImportConnection = {
@@ -10,7 +10,7 @@ export type ResolvedImportConnection = {
 };
 
 export function resolveImportConnection(
-  input: ImportConnectionInput,
+  input: BuiltInImportConnectionInput,
   env: NodeJS.ProcessEnv = process.env,
 ): ResolvedImportConnection {
   switch (input.source) {

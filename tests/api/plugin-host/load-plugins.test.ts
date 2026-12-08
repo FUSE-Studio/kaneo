@@ -345,6 +345,47 @@ describe("loadPlugins", () => {
     expect(error.message).toContain('Unknown event "task.exploded"');
   });
 
+  it("keeps the import source a plugin registers", async () => {
+    const { url } = await writePluginPackage({
+      files: {
+        "dist/server.js":
+          "export default { kind: 'kaneo-server', apiVersion: 1, settings: {}, setup(kaneo) { kaneo.importSource({ name: 'Acme', fields: { token: { type: 'secret', label: 'Token', required: true } }, connect: () => ({}) }); } };\n",
+      },
+    });
+    const [loaded] = await loadPlugins([descriptor(url)], options);
+    expect(loaded?.server?.importSource).toMatchObject({
+      name: "Acme",
+      fields: { token: { type: "secret" } },
+    });
+  });
+
+  it("fails at start when the import source is invalid", async () => {
+    const { url } = await writePluginPackage({
+      files: {
+        "dist/server.js":
+          "export default { kind: 'kaneo-server', apiVersion: 1, settings: {}, setup(kaneo) { kaneo.importSource({ name: 'Acme', fields: { cloud: { type: 'boolean', label: 'Cloud' } } }); } };\n",
+      },
+    });
+    const error = await loadError(loadPlugins([descriptor(url)], options));
+    expect(error.stage).toBe("start");
+    expect(error.message).toBe(
+      'Invalid import source: connect must be a function; Field "cloud" must be a "text" or "secret" field.',
+    );
+  });
+
+  it("fails at start when a plugin registers a second import source", async () => {
+    const source =
+      "{ name: 'Acme', fields: { token: { type: 'secret', label: 'Token' } }, connect: () => ({}) }";
+    const { url } = await writePluginPackage({
+      files: {
+        "dist/server.js": `export default { kind: 'kaneo-server', apiVersion: 1, settings: {}, setup(kaneo) { kaneo.importSource(${source}); kaneo.importSource(${source}); } };\n`,
+      },
+    });
+    const error = await loadError(loadPlugins([descriptor(url)], options));
+    expect(error.stage).toBe("start");
+    expect(error.message).toBe("A plugin can register only one import source.");
+  });
+
   it("fails at start when two plugins share an id", async () => {
     const first = await writePluginPackage();
     const second = await writePluginPackage({

@@ -1736,12 +1736,25 @@
 				"selectAll": "Select all",
 				"clear": "Clear",
 				"back": "Back",
+				"targetNew": "New project",
+				"targetFor": "Import {{name}} into",
+				"targetHint": "To add one to an existing project instead, choose that project in the drop-down next to it.",
+				"listingPeople": "Finding the people in these projects. Large projects can take a few minutes.",
 				"commentsLabel": "Import comments",
 				"commentsDescription": "Keeps each comment's original author and date.",
+				"linkPeopleLabel": "Link people to members",
+				"linkPeopleDescription": "Tasks and comments by someone who is a member here belong to that member. Turn off to show everyone's name from the source instead.",
 				"membersNote": "Assignees are matched to members of {{workspace}} by email. Invite your team first so their tasks stay assigned.",
 				"membersNoteTrello": "Assignees are matched to members of {{workspace}} by email, or by full name for Trello. Invite your team first so their tasks stay assigned.",
 				"membersNoteJira": "Assignees are matched to members of {{workspace}} by email, or by full name when Jira hides the email. Invite your team first so their tasks stay assigned.",
 				"inviteMembers": "Invite members"
+			},
+			"people": {
+				"title": "Match people",
+				"description": "Choose the member each person from {{source}} is. Their tasks, comments and assignments will belong to that member.",
+				"dontLink": "Don't link",
+				"note": "People who aren't linked keep their name from the source, and their tasks are left unassigned.",
+				"back": "Back to projects"
 			},
 			"units": {
 				"team": {
@@ -1810,7 +1823,9 @@
 				"labels_one": "{{count, number}} label",
 				"labels_other": "{{count, number}} labels",
 				"comments_one": "{{count, number}} comment",
-				"comments_other": "{{count, number}} comments"
+				"comments_other": "{{count, number}} comments",
+				"attachments_one": "{{count, number}} attachment",
+				"attachments_other": "{{count, number}} attachments"
 			},
 			"run": {
 				"importingTitle": "Importing from {{source}}",

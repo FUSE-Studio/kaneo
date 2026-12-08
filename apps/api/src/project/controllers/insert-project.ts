@@ -11,6 +11,8 @@ import {
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 export type NewProject = {
+  /** Chosen ahead, when files are stored under the project before it exists. */
+  id?: string;
   workspaceId: string;
   name: string;
   icon: string;
@@ -76,11 +78,18 @@ export async function insertProject(
 
 export async function insertUnplacedProject(
   tx: Transaction,
-  { workspaceId, name, icon, slug, userId }: NewProject,
+  { id, workspaceId, name, icon, slug, userId }: NewProject,
 ) {
   const [createdProject] = await tx
     .insert(projectTable)
-    .values({ workspaceId, name, icon, slug, position: 0 })
+    .values({
+      ...(id ? { id } : {}),
+      workspaceId,
+      name,
+      icon,
+      slug,
+      position: 0,
+    })
     .returning();
 
   if (createdProject) {

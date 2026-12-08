@@ -14,6 +14,7 @@ type CreatedProject = NonNullable<
 >;
 
 export type ImportProjectInput = {
+  id: string;
   workspaceId: string;
   name: string;
   userId: string;
@@ -21,7 +22,7 @@ export type ImportProjectInput = {
 };
 
 export async function createImportProject<T>(
-  { workspaceId, name, userId, preferredKey }: ImportProjectInput,
+  { id, workspaceId, name, userId, preferredKey }: ImportProjectInput,
   fill: (tx: Transaction, project: CreatedProject) => Promise<T>,
 ): Promise<T> {
   const existing = await db
@@ -35,6 +36,7 @@ export async function createImportProject<T>(
     (slug) =>
       db.transaction(async (tx) => {
         const project = await insertUnplacedProject(tx, {
+          id,
           workspaceId,
           name,
           icon: "Layout",
