@@ -83,6 +83,12 @@ export const SHORTCUTS = {
   deleteTask: { keys: ["mod+backspace"], category: "tasks", scope: "task" },
   createSubtask: { keys: ["mod+shift+o"], category: "tasks", scope: "task" },
   setParent: { keys: ["mod+shift+p"], category: "tasks", scope: "task" },
+  removeParent: {
+    keys: ["mod+alt+backspace"],
+    category: "tasks",
+    scope: "task",
+    allowInInput: true,
+  },
   openParent: { keys: ["mod+shift+arrowup"], category: "tasks", scope: "task" },
   openSubtask: {
     keys: ["mod+shift+arrowdown"],

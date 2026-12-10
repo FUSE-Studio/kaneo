@@ -3168,7 +3168,8 @@
 				"editorNumberedList": "Liste numérotée",
 				"editorCodeBlock": "Bloc de code",
 				"editorUndo": "Annuler",
-				"editorRedo": "Rétablir"
+				"editorRedo": "Rétablir",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Raccourcis clavier",
 			"searchPlaceholder": "Rechercher par action ou touche",
@@ -3541,7 +3542,8 @@
 				"saving": "Enregistrement…",
 				"saveFailed": "Impossible d'enregistrer les modifications",
 				"retrySave": "Réessayer"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Tâche"
@@ -3564,7 +3566,8 @@
 				"related": "relatif à"
 			},
 			"blockedBy": "Bloquée par",
-			"parentPlaceholder": "Définir la tâche parente…"
+			"parentPlaceholder": "Définir la tâche parente…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Sous-tâches",
@@ -3579,7 +3582,9 @@
 			"deleteAction": "Supprimer la tâche",
 			"completeAria": "Marquer la sous-tâche comme terminée",
 			"progress": "{{completed}} sous-tâches terminées sur {{total}}",
-			"noCompletionColumn": "Ce projet ne possède aucune colonne correspondante pour terminer ou rouvrir cette sous-tâche."
+			"noCompletionColumn": "Ce projet ne possède aucune colonne correspondante pour terminer ou rouvrir cette sous-tâche.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Propriétés",

@@ -3070,7 +3070,8 @@
 				"editorNumberedList": "番号付きリスト",
 				"editorCodeBlock": "コードブロック",
 				"editorUndo": "元に戻す",
-				"editorRedo": "やり直す"
+				"editorRedo": "やり直す",
+				"removeParent": "Remove parent task"
 			},
 			"title": "キーボードショートカット",
 			"searchPlaceholder": "操作またはキーで検索",
@@ -3433,7 +3434,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "タスク"
@@ -3456,7 +3458,8 @@
 				"related": "関連"
 			},
 			"blockedBy": "ブロック元",
-			"parentPlaceholder": "親タスクを設定…"
+			"parentPlaceholder": "親タスクを設定…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "サブタスク",
@@ -3471,7 +3474,9 @@
 			"deleteAction": "タスクを削除",
 			"completeAria": "サブタスクを完了にする",
 			"progress": "サブタスク {{total}} 件中 {{completed}} 件完了",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "プロパティ",

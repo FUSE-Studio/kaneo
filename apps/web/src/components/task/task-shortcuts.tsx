@@ -10,6 +10,8 @@ import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { useShortcut } from "@/lib/shortcuts/use-shortcut";
 import { toast } from "@/lib/toast";
 import { useTaskCopyActions } from "./header/use-task-copy-actions";
+import { findParentRelation } from "./task-relation-link";
+import { useRemoveParent } from "./use-remove-parent";
 import { clickTaskAction, focusTaskAction } from "./task-action-target";
 import { useRelationPickerStore } from "./task-relation-picker-store";
 
@@ -34,6 +36,7 @@ export function TaskShortcuts({
   const { data: relations = [] } = useGetTaskRelations(taskId);
   const { mutateAsync: updateAssignee } = useUpdateTaskAssignee();
   const { mutateAsync: updateDueDate } = useUpdateTaskDueDate();
+  const removeParent = useRemoveParent(taskId);
   const openRelationPicker = useRelationPickerStore((state) => state.open);
   const { canUpdateTasks, canAssignTasks } = useWorkspacePermission();
   const active = { enabled: enabled && Boolean(task) };
@@ -120,6 +123,12 @@ export function TaskShortcuts({
   useShortcut(
     "setParent",
     () => openRelationPicker(taskId, "parent"),
+    editable,
+  );
+
+  useShortcut(
+    "removeParent",
+    () => removeParent(findParentRelation(taskId, relations)?.id),
     editable,
   );
 

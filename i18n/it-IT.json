@@ -3168,7 +3168,8 @@
 				"editorNumberedList": "Elenco numerato",
 				"editorCodeBlock": "Blocco di codice",
 				"editorUndo": "Annulla",
-				"editorRedo": "Ripeti"
+				"editorRedo": "Ripeti",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Scorciatoie da Tastiera",
 			"searchPlaceholder": "Cerca per azione o tasto",
@@ -3541,7 +3542,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Attività"
@@ -3564,7 +3566,8 @@
 				"related": "correlata a"
 			},
 			"blockedBy": "Bloccata da",
-			"parentPlaceholder": "Imposta attività principale…"
+			"parentPlaceholder": "Imposta attività principale…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Sotto-attività",
@@ -3579,7 +3582,9 @@
 			"deleteAction": "Elimina Attività",
 			"completeAria": "Segna sotto-attività come completata",
 			"progress": "{{completed}} di {{total}} sottoattività completate",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Proprietà",

@@ -3070,6 +3070,7 @@
 				"moveToProject": "Move to another project",
 				"createSubtask": "Create subtask",
 				"setParent": "Set parent task",
+				"removeParent": "Remove parent task",
 				"openParent": "Open parent task",
 				"openSubtask": "Open subtask",
 				"markBlockedBy": "Mark as blocked by",
@@ -3362,6 +3363,7 @@
 		},
 		"detail": {
 			"subtaskOf": "Subtask of",
+			"removeParent": "Remove parent",
 			"activity": "Activity",
 			"noActivity": "No activity found",
 			"openInFullPage": "Open in full page",
@@ -3497,7 +3499,8 @@
 				"related": "relates to"
 			},
 			"blockedBy": "Blocked by",
-			"parentPlaceholder": "Set parent task…"
+			"parentPlaceholder": "Set parent task…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"progress": "{{completed}} of {{total}} subtasks completed",
@@ -3512,7 +3515,9 @@
 			"deleteDialogTitle": "Delete Task?",
 			"deleteDialogDescription": "This will permanently remove the task and all its data. You can't undo this action.",
 			"deleteAction": "Delete Task",
-			"completeAria": "Mark subtask complete"
+			"completeAria": "Mark subtask complete",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Properties",

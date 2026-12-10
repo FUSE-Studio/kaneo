@@ -3119,7 +3119,8 @@
 				"editorNumberedList": "Нумерирана листа",
 				"editorCodeBlock": "Блок со код",
 				"editorUndo": "Врати",
-				"editorRedo": "Повтори"
+				"editorRedo": "Повтори",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Кратенки на тастатура",
 			"searchPlaceholder": "Пребарај по дејство или копче",
@@ -3487,7 +3488,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Задача"
@@ -3510,7 +3512,8 @@
 				"blocked_by": "блокирана од"
 			},
 			"blockedBy": "Блокирана од",
-			"parentPlaceholder": "Постави матична задача…"
+			"parentPlaceholder": "Постави матична задача…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Подзадачи",
@@ -3525,7 +3528,9 @@
 			"deleteAction": "Избриши задача",
 			"completeAria": "Означи ја подзадачата како завршена",
 			"progress": "Завршени се {{completed}} од {{total}} подзадачи",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Својства",

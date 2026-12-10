@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import useCreateTask from "@/hooks/mutations/task/use-create-task";
 import { useDeleteTask } from "@/hooks/mutations/task/use-delete-task";
 import useCreateTaskRelation from "@/hooks/mutations/task-relation/use-create-task-relation";
+import useDeleteTaskRelation from "@/hooks/mutations/task-relation/use-delete-task-relation";
 import { useGetColumns } from "@/hooks/queries/column/use-get-columns";
 import useGetTaskRelations from "@/hooks/queries/task-relation/use-get-task-relations";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
@@ -63,6 +64,7 @@ export default function TaskSubtasks({
   const createTask = useCreateTask();
   const createRelation = useCreateTaskRelation();
   const { mutateAsync: deleteTask } = useDeleteTask();
+  const { mutateAsync: deleteRelation } = useDeleteTaskRelation(taskId);
   const { data: columns = [], isLoading: isLoadingColumns } =
     useGetColumns(projectId);
   const { canCreateTasks, canUpdateTasks } = useWorkspacePermission();
@@ -265,6 +267,22 @@ export default function TaskSubtasks({
     }
   };
 
+  const handleRemoveFromParent = async (
+    relationId: string,
+    subtaskId: string,
+  ) => {
+    try {
+      await deleteRelation(relationId);
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(subtaskId);
+        return next;
+      });
+    } catch {
+      toast.error(t("tasks:subtasks.removeFromParentError"));
+    }
+  };
+
   const handleDeleteTask = async () => {
     if (!deleteTaskId) return;
     try {
@@ -366,6 +384,9 @@ export default function TaskSubtasks({
                     })
                   }
                   onDeleteClick={() => setDeleteTaskId(subtask.task.id)}
+                  onRemoveFromParent={() =>
+                    handleRemoveFromParent(subtask.relation.id, subtask.task.id)
+                  }
                 />
               );
             })}

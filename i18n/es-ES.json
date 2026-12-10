@@ -3168,7 +3168,8 @@
 				"editorNumberedList": "Lista numerada",
 				"editorCodeBlock": "Bloque de código",
 				"editorUndo": "Deshacer",
-				"editorRedo": "Rehacer"
+				"editorRedo": "Rehacer",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Atajos de teclado",
 			"searchPlaceholder": "Buscar por acción o tecla",
@@ -3541,7 +3542,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Tarea"
@@ -3564,7 +3566,8 @@
 				"blocked_by": "bloqueada por"
 			},
 			"blockedBy": "Bloqueada por",
-			"parentPlaceholder": "Establecer tarea principal…"
+			"parentPlaceholder": "Establecer tarea principal…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Sub-tareas",
@@ -3579,7 +3582,9 @@
 			"deleteAction": "Eliminar tarea",
 			"completeAria": "Marcar subtarea como completada",
 			"progress": "{{completed}} de {{total}} subtareas completadas",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Propiedades",

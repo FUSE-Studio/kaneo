@@ -23,6 +23,7 @@ const mocks = vi.hoisted(() => ({
   canUpdateTasks: vi.fn(),
   createTask: vi.fn(),
   createRelation: vi.fn(),
+  deleteRelation: vi.fn(),
   getColumns: vi.fn(),
   getRelations: vi.fn(),
   fetchColumns: vi.fn(),
@@ -45,6 +46,9 @@ vi.mock("@/hooks/mutations/task/use-create-task", () => ({
 }));
 vi.mock("@/hooks/mutations/task-relation/use-create-task-relation", () => ({
   default: () => ({ mutateAsync: mocks.createRelation }),
+}));
+vi.mock("@/hooks/mutations/task-relation/use-delete-task-relation", () => ({
+  default: () => ({ mutateAsync: mocks.deleteRelation }),
 }));
 vi.mock("@/hooks/mutations/task/use-delete-task", () => ({
   useDeleteTask: () => ({ mutateAsync: vi.fn() }),
@@ -214,6 +218,7 @@ vi.mock("./subtask-row", () => ({
     isCompleted,
     onToggleComplete,
     onNavigate,
+    onRemoveFromParent,
   }: ComponentProps<typeof SubtaskRow>) => (
     <>
       <button
@@ -226,6 +231,9 @@ vi.mock("./subtask-row", () => ({
       </button>
       <button type="button" onClick={onNavigate}>
         Open child
+      </button>
+      <button type="button" onClick={onRemoveFromParent}>
+        Remove child
       </button>
     </>
   ),
@@ -320,6 +328,27 @@ describe("cross-project subtask progress", () => {
           taskId: "child",
         },
       }),
+    );
+  });
+});
+describe("removing a subtask from its parent", () => {
+  it("deletes the subtask relation", async () => {
+    mocks.deleteRelation.mockResolvedValue({});
+    renderCrossProjectChild(false);
+    fireEvent.click(screen.getByRole("button", { name: "Remove child" }));
+    await waitFor(() =>
+      expect(mocks.deleteRelation).toHaveBeenCalledWith("relation"),
+    );
+    expect(mocks.toastError).not.toHaveBeenCalled();
+  });
+  it("reports a failed removal", async () => {
+    mocks.deleteRelation.mockRejectedValue(new Error("offline"));
+    renderCrossProjectChild(false);
+    fireEvent.click(screen.getByRole("button", { name: "Remove child" }));
+    await waitFor(() =>
+      expect(mocks.toastError).toHaveBeenCalledWith(
+        "tasks:subtasks.removeFromParentError",
+      ),
     );
   });
 });

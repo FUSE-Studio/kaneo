@@ -3119,7 +3119,8 @@
 				"editorNumberedList": "Nömrəli siyahı",
 				"editorCodeBlock": "Kod bloku",
 				"editorUndo": "Geri al",
-				"editorRedo": "Təkrarla"
+				"editorRedo": "Təkrarla",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Klaviatura qısayolları",
 			"searchPlaceholder": "Əməliyyat və ya düymə ilə axtar",
@@ -3487,7 +3488,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Tapşırıq"
@@ -3510,7 +3512,8 @@
 				"related": "Əlaqəlidir"
 			},
 			"blockedBy": "Bloklayan",
-			"parentPlaceholder": "Əsas tapşırığı təyin et…"
+			"parentPlaceholder": "Əsas tapşırığı təyin et…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Alt tapşırıqlar",
@@ -3525,7 +3528,9 @@
 			"deleteAction": "Tapşırığı sil",
 			"completeAria": "Alt tapşırığı tamamlanmış kimi işarələ",
 			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
-			"progress": "{{completed}} of {{total}} subtasks completed"
+			"progress": "{{completed}} of {{total}} subtasks completed",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Xüsusiyyətlər",

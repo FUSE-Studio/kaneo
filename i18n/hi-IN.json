@@ -3119,7 +3119,8 @@
 				"editorNumberedList": "क्रमांकित सूची",
 				"editorCodeBlock": "कोड ब्लॉक",
 				"editorUndo": "पूर्ववत करें",
-				"editorRedo": "फिर से करें"
+				"editorRedo": "फिर से करें",
+				"removeParent": "Remove parent task"
 			},
 			"title": "कीबोर्ड शॉर्टकट",
 			"searchPlaceholder": "क्रिया या कुंजी से खोजें",
@@ -3487,7 +3488,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "कार्य"
@@ -3510,7 +3512,8 @@
 				"related": "संबंधित है"
 			},
 			"blockedBy": "इसके द्वारा अवरुद्ध",
-			"parentPlaceholder": "मूल कार्य सेट करें…"
+			"parentPlaceholder": "मूल कार्य सेट करें…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "उप-कार्य",
@@ -3525,7 +3528,9 @@
 			"deleteAction": "कार्य हटाएँ",
 			"completeAria": "उप-कार्य को पूर्ण चिह्नित करें",
 			"progress": "{{total}} में से {{completed}} उपकार्य पूरे हुए",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "गुण",

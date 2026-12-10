@@ -3217,7 +3217,8 @@
 				"editorNumberedList": "Нумерований список",
 				"editorCodeBlock": "Блок коду",
 				"editorUndo": "Скасувати",
-				"editorRedo": "Повторити"
+				"editorRedo": "Повторити",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Гарячі клавіші",
 			"searchPlaceholder": "Пошук за дією або клавішею",
@@ -3595,7 +3596,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Завдання"
@@ -3618,7 +3620,8 @@
 				"blocked_by": "заблоковано"
 			},
 			"blockedBy": "Блокується",
-			"parentPlaceholder": "Задати батьківське завдання…"
+			"parentPlaceholder": "Задати батьківське завдання…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Підзавдання",
@@ -3633,7 +3636,9 @@
 			"deleteAction": "Видалити завдання",
 			"completeAria": "Позначити підзавдання виконаним",
 			"progress": "Виконано підзавдань: {{completed}} із {{total}}",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Властивості",

@@ -3070,7 +3070,8 @@
 				"editorNumberedList": "編號清單",
 				"editorCodeBlock": "程式碼區塊",
 				"editorUndo": "復原",
-				"editorRedo": "重做"
+				"editorRedo": "重做",
+				"removeParent": "Remove parent task"
 			},
 			"title": "鍵盤快速鍵",
 			"searchPlaceholder": "依動作或按鍵搜尋",
@@ -3433,7 +3434,8 @@
 				"saving": "儲存中…",
 				"saveFailed": "無法儲存變更",
 				"retrySave": "重試"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "任務"
@@ -3456,7 +3458,8 @@
 				"related": "相關於"
 			},
 			"blockedBy": "被封鎖於",
-			"parentPlaceholder": "設定父任務…"
+			"parentPlaceholder": "設定父任務…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "子任務",
@@ -3471,7 +3474,9 @@
 			"deleteAction": "刪除任務",
 			"completeAria": "將子任務標記為完成",
 			"progress": "已完成 {{completed}}/{{total}} 個子任務",
-			"noCompletionColumn": "此專案沒有對應的欄可用來完成或重新開啟這個子任務。"
+			"noCompletionColumn": "此專案沒有對應的欄可用來完成或重新開啟這個子任務。",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "屬性",
