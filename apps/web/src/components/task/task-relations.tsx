@@ -42,6 +42,7 @@ import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useGetActiveWorkspaceUsers } from "@/hooks/queries/workspace-users/use-get-active-workspace-users";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { getColumnIcon } from "@/lib/column";
+import { useShortcut } from "@/lib/shortcuts/use-shortcut";
 import { toast } from "@/lib/toast";
 import type Task from "@/types/task";
 import { ReferenceAssigneeButton } from "./sections/reference-assignee-button";
@@ -51,7 +52,9 @@ import { SectionAddButton } from "./sections/section-add-button";
 import { SectionHeader } from "./sections/section-header";
 import { TaskReferenceRow } from "./sections/task-reference-row";
 import { useProjectSlugs } from "./sections/use-project-slugs";
+import { RemoveParentItem } from "./remove-parent-item";
 import SubtaskStatusPopover from "./subtask-status-popover";
+import { useRemoveParent } from "./use-remove-parent";
 
 const relationOrder: Record<RelationKind, number> = {
   blocked_by: 0,
@@ -72,10 +75,15 @@ type TaskItem = {
   status: string;
 };
 
+type RemoveParentAction = {
+  kind: "removeParent";
+  label: string;
+};
+
 type TaskGroup = {
   value: string;
-  label: string;
-  items: TaskItem[];
+  label: string | null;
+  items: Array<TaskItem | RemoveParentAction>;
 };
 
 export default function TaskRelations({
@@ -140,6 +148,18 @@ export default function TaskRelations({
     })
     .sort((a, b) => relationOrder[a.kind] - relationOrder[b.kind]);
 
+  const parentRelation =
+    selectedRelationType === "parent"
+      ? findParentRelation(taskId, relations)
+      : undefined;
+
+  const removeParent = useRemoveParent(taskId, () => setCommandOpen(false));
+  const handleRemoveParent = () => removeParent(parentRelation?.id);
+  useShortcut("removeParent", handleRemoveParent, {
+    enabled: commandOpen && Boolean(parentRelation),
+    scope: "overlay",
+  });
+
   const existingRelatedTaskIds = unpickableTaskIds(
     selectedRelationType,
     taskId,
@@ -195,15 +215,28 @@ export default function TaskRelations({
     (t) => !existingRelatedTaskIds.has(t.id),
   );
 
+  const hasParent = Boolean(parentRelation);
   const commandGroups = useMemo<TaskGroup[]>(() => {
+    const tasksGroup: TaskGroup = {
+      value: "tasks",
+      label: t("tasks:relations.tasksInProject"),
+      items: filteredTasks,
+    };
+    if (!hasParent) return [tasksGroup];
     return [
       {
-        value: "tasks",
-        label: t("tasks:relations.tasksInProject"),
-        items: filteredTasks,
+        value: "actions",
+        label: null,
+        items: [
+          {
+            kind: "removeParent",
+            label: t("tasks:relations.removeParent"),
+          },
+        ],
       },
+      tasksGroup,
     ];
-  }, [filteredTasks, t]);
+  }, [filteredTasks, hasParent, t]);
 
   const handleLinkTask = async (pickedTaskId: string) => {
     const previousParent =
@@ -385,28 +418,38 @@ export default function TaskRelations({
                 {(group: TaskGroup, groupIndex: number) => (
                   <Fragment key={group.value}>
                     <CommandGroup items={group.items}>
-                      <CommandGroupLabel>{group.label}</CommandGroupLabel>
+                      {group.label && (
+                        <CommandGroupLabel>{group.label}</CommandGroupLabel>
+                      )}
                       <CommandCollection>
-                        {(item: TaskItem) => (
-                          <CommandItem
-                            key={item.id}
-                            value={`${project?.slug}-${item.number} ${item.title}`}
-                            onClick={() => handleLinkTask(item.id)}
-                            className="flex items-center gap-3 py-2"
-                          >
-                            {getColumnIcon(
-                              item.status,
-                              false,
-                              columnIconBySlug.get(item.status),
-                            )}
-                            <span className="text-xs text-muted-foreground shrink-0 font-mono">
-                              {project?.slug}-{item.number}
-                            </span>
-                            <span className="text-sm truncate flex-1">
-                              {item.title}
-                            </span>
-                          </CommandItem>
-                        )}
+                        {(item: TaskItem | RemoveParentAction) =>
+                          "kind" in item ? (
+                            <RemoveParentItem
+                              key={item.kind}
+                              label={item.label}
+                              onSelect={handleRemoveParent}
+                            />
+                          ) : (
+                            <CommandItem
+                              key={item.id}
+                              value={`${project?.slug}-${item.number} ${item.title}`}
+                              onClick={() => handleLinkTask(item.id)}
+                              className="flex items-center gap-3 py-2"
+                            >
+                              {getColumnIcon(
+                                item.status,
+                                false,
+                                columnIconBySlug.get(item.status),
+                              )}
+                              <span className="text-xs text-muted-foreground shrink-0 font-mono">
+                                {project?.slug}-{item.number}
+                              </span>
+                              <span className="text-sm truncate flex-1">
+                                {item.title}
+                              </span>
+                            </CommandItem>
+                          )
+                        }
                       </CommandCollection>
                     </CommandGroup>
                     {groupIndex < commandGroups.length - 1 && (

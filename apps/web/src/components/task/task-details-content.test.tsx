@@ -31,6 +31,12 @@ vi.mock("@/hooks/queries/task/use-get-task", () => ({
 vi.mock("@/hooks/queries/task-relation/use-get-task-relations", () => ({
   default: () => mocks.getRelations(),
 }));
+vi.mock("@/hooks/mutations/task-relation/use-delete-task-relation", () => ({
+  default: () => ({ mutateAsync: vi.fn(), isPending: false }),
+}));
+vi.mock("@/hooks/use-workspace-permission", () => ({
+  useWorkspacePermission: () => ({ canUpdateTasks: () => false }),
+}));
 vi.mock("@/hooks/queries/external-link/use-external-links", () => ({
   default: () => ({ data: [], isLoading: false }),
 }));

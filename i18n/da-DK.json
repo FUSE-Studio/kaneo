@@ -3120,7 +3120,8 @@
 				"editorNumberedList": "Nummereret liste",
 				"editorCodeBlock": "Kodeblok",
 				"editorUndo": "Fortryd",
-				"editorRedo": "Annullér fortryd"
+				"editorRedo": "Annullér fortryd",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Tastaturgenveje",
 			"searchPlaceholder": "Søg efter handling eller tast",
@@ -3476,7 +3477,8 @@
 				"saving": "Gemmer…",
 				"saveFailed": "Ændringerne kunne ikke gemmes",
 				"retrySave": "Prøv igen"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Opgave"
@@ -3499,7 +3501,8 @@
 				"related": "relaterer til"
 			},
 			"blockedBy": "Blokeret af",
-			"parentPlaceholder": "Angiv overordnet opgave…"
+			"parentPlaceholder": "Angiv overordnet opgave…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"progress": "{{completed}} af {{total}} underopgaver fuldført",
@@ -3514,7 +3517,9 @@
 			"deleteDialogTitle": "Slet opgave?",
 			"deleteDialogDescription": "Dette fjerner opgaven og alle dens data permanent. Handlingen kan ikke fortrydes.",
 			"deleteAction": "Slet opgave",
-			"completeAria": "Markér underopgaven som fuldført"
+			"completeAria": "Markér underopgaven som fuldført",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Egenskaber",
