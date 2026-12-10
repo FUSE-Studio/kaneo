@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
   updateAssignee: vi.fn(),
   updateDueDate: vi.fn(),
+  deleteRelation: vi.fn(),
   writeText: vi.fn(),
   message: vi.fn(),
   error: vi.fn(),
@@ -59,6 +60,9 @@ vi.mock("@/hooks/mutations/task/use-update-task-assignee", () => ({
 }));
 vi.mock("@/hooks/mutations/task/use-update-task-due-date", () => ({
   useUpdateTaskDueDate: () => ({ mutateAsync: mocks.updateDueDate }),
+}));
+vi.mock("@/hooks/mutations/task-relation/use-delete-task-relation", () => ({
+  default: () => ({ mutateAsync: mocks.deleteRelation, isPending: false }),
 }));
 vi.mock("@/hooks/queries/task/use-get-task", () => ({
   default: () => ({ data: mocks.task }),
@@ -127,6 +131,7 @@ beforeEach(() => {
   mocks.canAssignTasks.mockReturnValue(true);
   mocks.updateAssignee.mockResolvedValue({});
   mocks.updateDueDate.mockResolvedValue({});
+  mocks.deleteRelation.mockResolvedValue({});
   mocks.writeText.mockResolvedValue(undefined);
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,
@@ -177,6 +182,19 @@ describe("TaskShortcuts", () => {
     expect(mocks.updateDueDate).toHaveBeenCalledWith(
       expect.objectContaining({ id: "task-1", dueDate: null }),
     );
+  });
+
+  it("removes the task's parent, even from a text field", async () => {
+    renderTaskShortcuts();
+    const field = document.createElement("textarea");
+    document.body.append(field);
+
+    fireEvent.keyDown(field, { key: "Backspace", ctrlKey: true, altKey: true });
+
+    await vi.waitFor(() =>
+      expect(mocks.deleteRelation).toHaveBeenCalledWith("parent-link"),
+    );
+    field.remove();
   });
 
   it("copies the task ID, title and Markdown", async () => {

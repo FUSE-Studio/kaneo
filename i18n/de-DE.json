@@ -3135,7 +3135,8 @@
 				"editorNumberedList": "Nummerierte Liste",
 				"editorCodeBlock": "Codeblock",
 				"editorUndo": "Rückgängig",
-				"editorRedo": "Wiederholen"
+				"editorRedo": "Wiederholen",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Tastenkürzel",
 			"searchPlaceholder": "Nach Aktion oder Taste suchen",
@@ -3504,7 +3505,8 @@
 				"saving": "Wird gespeichert…",
 				"saveFailed": "Speichern fehlgeschlagen",
 				"retrySave": "Erneut speichern"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Aufgabe"
@@ -3527,7 +3529,8 @@
 				"blocked_by": "blockiert von"
 			},
 			"blockedBy": "Blockiert durch",
-			"parentPlaceholder": "Übergeordnete Aufgabe festlegen…"
+			"parentPlaceholder": "Übergeordnete Aufgabe festlegen…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Teilaufgaben",
@@ -3542,7 +3545,9 @@
 			"deleteAction": "Aufgabe löschen",
 			"completeAria": "Teilaufgabe als erledigt markieren",
 			"progress": "{{completed}} von {{total}} Unteraufgaben abgeschlossen",
-			"noCompletionColumn": "Dieses Projekt hat keine passende Spalte, um diese Unteraufgabe abzuschließen oder erneut zu öffnen."
+			"noCompletionColumn": "Dieses Projekt hat keine passende Spalte, um diese Unteraufgabe abzuschließen oder erneut zu öffnen.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Eigenschaften",

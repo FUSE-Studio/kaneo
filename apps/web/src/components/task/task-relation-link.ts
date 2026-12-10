@@ -33,7 +33,10 @@ export function buildRelationLink(
   };
 }
 
-export function findParentRelation(taskId: string, relations: RelationEdge[]) {
+export function findParentRelation<Relation extends RelationEdge>(
+  taskId: string,
+  relations: Relation[],
+) {
   return relations.find(
     (relation) =>
       relation.relationType === "subtask" && relation.targetTaskId === taskId,

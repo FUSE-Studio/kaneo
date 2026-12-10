@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   canUpdateTasks: vi.fn(),
   createTask: vi.fn(),
   createRelation: vi.fn(),
+  deleteRelation: vi.fn(),
   getColumns: vi.fn(),
   getRelations: vi.fn(),
   fetchColumns: vi.fn(),
@@ -48,6 +49,9 @@ vi.mock("@/hooks/mutations/task/use-create-task", () => ({
 }));
 vi.mock("@/hooks/mutations/task-relation/use-create-task-relation", () => ({
   default: () => ({ mutateAsync: mocks.createRelation }),
+}));
+vi.mock("@/hooks/mutations/task-relation/use-delete-task-relation", () => ({
+  default: () => ({ mutateAsync: mocks.deleteRelation }),
 }));
 vi.mock("@/hooks/mutations/task/use-delete-task", () => ({
   useDeleteTask: () => ({ mutateAsync: vi.fn() }),
@@ -215,7 +219,12 @@ vi.mock("@/fetchers/column/get-columns", () => ({
 vi.mock(
   "@/components/kanban-board/task-card-context-menu/task-card-context-menu-content",
   () => ({
-    default: () => null,
+    default: ({ onRemoveFromParent }: { onRemoveFromParent?: () => void }) =>
+      onRemoveFromParent ? (
+        <button type="button" onClick={onRemoveFromParent}>
+          Remove child
+        </button>
+      ) : null,
   }),
 );
 vi.mock("./sections/reference-assignee-button", () => ({
@@ -381,6 +390,27 @@ describe("cross-project subtask progress", () => {
           taskId: "child",
         },
       }),
+    );
+  });
+});
+describe("removing a subtask from its parent", () => {
+  it("deletes the subtask relation", async () => {
+    mocks.deleteRelation.mockResolvedValue({});
+    renderCrossProjectChild(false);
+    fireEvent.click(screen.getByRole("button", { name: "Remove child" }));
+    await waitFor(() =>
+      expect(mocks.deleteRelation).toHaveBeenCalledWith("relation"),
+    );
+    expect(mocks.toastError).not.toHaveBeenCalled();
+  });
+  it("reports a failed removal", async () => {
+    mocks.deleteRelation.mockRejectedValue(new Error("offline"));
+    renderCrossProjectChild(false);
+    fireEvent.click(screen.getByRole("button", { name: "Remove child" }));
+    await waitFor(() =>
+      expect(mocks.toastError).toHaveBeenCalledWith(
+        "tasks:subtasks.removeFromParentError",
+      ),
     );
   });
 });

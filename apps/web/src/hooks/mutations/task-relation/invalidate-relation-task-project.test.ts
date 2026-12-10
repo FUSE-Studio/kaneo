@@ -27,3 +27,17 @@ describe("invalidateRelationTaskProject", () => {
     },
   );
 });
+
+it("refreshes the board of every task it is given", async () => {
+  const client = new QueryClient();
+  client.setQueryData(["tasks", "orchard"], {
+    columns: [{ tasks: [{ id: "parent" }] }],
+  });
+  client.setQueryData(["tasks", "meadow"], {
+    columns: [{ tasks: [{ id: "child" }] }],
+  });
+  await invalidateRelationTaskProject(client, "parent", "child");
+  expect(client.getQueryState(["tasks", "orchard"])?.isInvalidated).toBe(true);
+  expect(client.getQueryState(["tasks", "meadow"])?.isInvalidated).toBe(true);
+  client.clear();
+});
