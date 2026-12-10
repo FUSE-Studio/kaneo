@@ -5,12 +5,14 @@ import TaskCardContextMenuContent from "./task-card-context-menu-content";
 
 const duplicateTask = vi.fn();
 const canCreateTasks = vi.fn(() => true);
+const canUpdateTasks = vi.fn(() => true);
 vi.mock("@/hooks/mutations/task/use-duplicate-task", () => ({
   useDuplicateTask: () => ({ mutate: duplicateTask }),
 }));
 
 afterEach(() => {
   canCreateTasks.mockReturnValue(true);
+  canUpdateTasks.mockReturnValue(true);
   cleanup();
   vi.clearAllMocks();
 });
@@ -110,7 +112,7 @@ vi.mock("@/hooks/mutations/task/use-update-task-title", () => ({
 vi.mock("@/hooks/use-workspace-permission", () => ({
   useWorkspacePermission: () => ({
     canCreateTasks,
-    canUpdateTasks: () => true,
+    canUpdateTasks,
     canDeleteTasks: () => true,
     canAssignTasks: () => true,
   }),
@@ -193,4 +195,36 @@ it("hides duplication without task-create permission", () => {
   canCreateTasks.mockReturnValue(false);
   renderTask(task);
   expect(screen.queryByText("tasks:actions.duplicate")).toBeNull();
+});
+describe("remove from parent", () => {
+  function renderSubtask(onRemoveFromParent?: () => void) {
+    render(
+      <TaskCardContextMenuContent
+        task={task}
+        taskCardContext={taskCardContext}
+        onDeleteClick={vi.fn()}
+        onRemoveFromParent={onRemoveFromParent}
+      />,
+    );
+  }
+
+  it("removes the subtask from its parent", () => {
+    const onRemoveFromParent = vi.fn();
+    renderSubtask(onRemoveFromParent);
+    fireEvent.click(
+      screen.getByRole("button", { name: "tasks:subtasks.removeFromParent" }),
+    );
+    expect(onRemoveFromParent).toHaveBeenCalledTimes(1);
+  });
+
+  it("is absent for tasks outside a subtask list", () => {
+    renderSubtask();
+    expect(screen.queryByText("tasks:subtasks.removeFromParent")).toBeNull();
+  });
+
+  it("is absent without task-update permission", () => {
+    canUpdateTasks.mockReturnValue(false);
+    renderSubtask(vi.fn());
+    expect(screen.queryByText("tasks:subtasks.removeFromParent")).toBeNull();
+  });
 });

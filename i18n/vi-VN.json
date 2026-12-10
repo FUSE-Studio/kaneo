@@ -3084,7 +3084,8 @@
 				"editorNumberedList": "Danh sách đánh số",
 				"editorCodeBlock": "Khối mã",
 				"editorUndo": "Hoàn tác",
-				"editorRedo": "Làm lại"
+				"editorRedo": "Làm lại",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Phím tắt",
 			"searchPlaceholder": "Tìm theo thao tác hoặc phím",
@@ -3447,7 +3448,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Công việc"
@@ -3470,7 +3472,8 @@
 				"related": "liên quan đến"
 			},
 			"blockedBy": "Bị chặn bởi",
-			"parentPlaceholder": "Đặt công việc cha…"
+			"parentPlaceholder": "Đặt công việc cha…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Công việc con",
@@ -3485,7 +3488,9 @@
 			"deleteAction": "Xóa công việc",
 			"completeAria": "Đánh dấu hoàn thành công việc con",
 			"progress": "Đã hoàn thành {{completed}} trên {{total}} công việc con",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Thuộc tính",

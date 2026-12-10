@@ -6,6 +6,7 @@ import {
   Copy,
   LinkIcon,
   Trash2,
+  Unlink,
   UserRound,
 } from "lucide-react";
 import { useMemo } from "react";
@@ -53,12 +54,14 @@ type TaskCardContextMenuContentProps = {
   task: Task;
   taskCardContext: TaskCardContext;
   onDeleteClick: () => void;
+  onRemoveFromParent?: () => void;
 };
 
 export default function TaskCardContextMenuContent({
   task,
   taskCardContext,
   onDeleteClick,
+  onRemoveFromParent,
 }: TaskCardContextMenuContentProps) {
   const { t } = useTranslation();
   const project = useCachedProject();
@@ -309,6 +312,15 @@ export default function TaskCardContextMenuContent({
                     >
                       <Clock className="size-3.5 text-muted-foreground" />
                       <span>{t("tasks:actions.markAsPlanned")}</span>
+                    </ContextMenuItem>
+                  )}
+                  {onRemoveFromParent && (
+                    <ContextMenuItem
+                      className="[&>svg]:mx-0"
+                      onClick={onRemoveFromParent}
+                    >
+                      <Unlink className="size-3.5 text-muted-foreground" />
+                      <span>{t("tasks:subtasks.removeFromParent")}</span>
                     </ContextMenuItem>
                   )}
                 </>

@@ -3084,7 +3084,8 @@
 				"editorNumberedList": "Daftar bernomor",
 				"editorCodeBlock": "Blok kode",
 				"editorUndo": "Urungkan",
-				"editorRedo": "Ulangi"
+				"editorRedo": "Ulangi",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Pintasan Keyboard",
 			"searchPlaceholder": "Cari berdasarkan aksi atau tombol",
@@ -3447,7 +3448,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Tugas"
@@ -3470,7 +3472,8 @@
 				"related": "terkait dengan"
 			},
 			"blockedBy": "Diblokir oleh",
-			"parentPlaceholder": "Atur tugas induk…"
+			"parentPlaceholder": "Atur tugas induk…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Subtugas",
@@ -3485,7 +3488,9 @@
 			"deleteAction": "Hapus Tugas",
 			"completeAria": "Tandai subtugas selesai",
 			"progress": "{{completed}} dari {{total}} subtugas selesai",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Properti",

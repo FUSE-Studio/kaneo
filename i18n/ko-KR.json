@@ -3084,7 +3084,8 @@
 				"editorNumberedList": "번호 목록",
 				"editorCodeBlock": "코드 블록",
 				"editorUndo": "실행 취소",
-				"editorRedo": "다시 실행"
+				"editorRedo": "다시 실행",
+				"removeParent": "Remove parent task"
 			},
 			"title": "키보드 단축키",
 			"searchPlaceholder": "작업 또는 키로 검색",
@@ -3447,7 +3448,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "작업"
@@ -3470,7 +3472,8 @@
 				"blocked_by": "차단됨"
 			},
 			"blockedBy": "차단한 작업",
-			"parentPlaceholder": "상위 작업 설정…"
+			"parentPlaceholder": "상위 작업 설정…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "하위 작업",
@@ -3485,7 +3488,9 @@
 			"deleteAction": "작업 삭제",
 			"completeAria": "하위 작업을 완료로 표시",
 			"progress": "하위 작업 {{total}}개 중 {{completed}}개 완료",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "속성",

@@ -770,7 +770,8 @@
 				"editorNumberedList": "Lista numerowana",
 				"editorCodeBlock": "Blok kodu",
 				"editorUndo": "Cofnij",
-				"editorRedo": "Ponów"
+				"editorRedo": "Ponów",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Skróty klawiszowe",
 			"searchPlaceholder": "Szukaj po akcji lub klawiszu",
@@ -3990,7 +3991,8 @@
 			"noActivity": "Nie znaleziono aktywności",
 			"openInFullPage": "Otwórz na pełnej stronie",
 			"subtaskOf": "Podzadanie zadania",
-			"titlePlaceholder": "Kliknij, aby dodać tytuł"
+			"titlePlaceholder": "Kliknij, aby dodać tytuł",
+			"removeParent": "Remove parent"
 		},
 		"dueDate": {
 			"clear": "Wyczyść datę",
@@ -4206,7 +4208,8 @@
 				"related": "powiązane z"
 			},
 			"blockedBy": "Zablokowane przez",
-			"parentPlaceholder": "Ustaw zadanie nadrzędne…"
+			"parentPlaceholder": "Ustaw zadanie nadrzędne…",
+			"removeParent": "Remove parent task"
 		},
 		"sort": {
 			"ascending": "Rosnąco",
@@ -4243,7 +4246,9 @@
 			"inputPlaceholder": "Tytuł podzadania...",
 			"title": "Podzadania",
 			"progress": "Ukończone podzadania: {{completed}} z {{total}}",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"update": {
 			"error": "Nie udało się zaktualizować zadania"

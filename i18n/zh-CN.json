@@ -3084,7 +3084,8 @@
 				"editorNumberedList": "有序列表",
 				"editorCodeBlock": "代码块",
 				"editorUndo": "撤销",
-				"editorRedo": "重做"
+				"editorRedo": "重做",
+				"removeParent": "Remove parent task"
 			},
 			"title": "键盘快捷键",
 			"searchPlaceholder": "按操作或按键搜索",
@@ -3447,7 +3448,8 @@
 				"saving": "正在保存…",
 				"saveFailed": "更改保存失败",
 				"retrySave": "重试"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "任务"
@@ -3470,7 +3472,8 @@
 				"related": "关联"
 			},
 			"blockedBy": "被阻塞于",
-			"parentPlaceholder": "设置父任务…"
+			"parentPlaceholder": "设置父任务…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "子任务",
@@ -3485,7 +3488,9 @@
 			"deleteAction": "删除任务",
 			"completeAria": "将子任务标记为完成",
 			"progress": "已完成 {{completed}}/{{total}} 个子任务",
-			"noCompletionColumn": "此项目没有可用于完成或重新打开该子任务的列。"
+			"noCompletionColumn": "此项目没有可用于完成或重新打开该子任务的列。",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "属性",

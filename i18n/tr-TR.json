@@ -3134,7 +3134,8 @@
 				"editorNumberedList": "Numaralı liste",
 				"editorCodeBlock": "Kod bloğu",
 				"editorUndo": "Geri al",
-				"editorRedo": "Yinele"
+				"editorRedo": "Yinele",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Klavye Kısayolları",
 			"searchPlaceholder": "Eylem veya tuşa göre ara",
@@ -3502,7 +3503,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Talep"
@@ -3525,7 +3527,8 @@
 				"related": "ilişkilidir"
 			},
 			"blockedBy": "Engelleyen",
-			"parentPlaceholder": "Üst talebi belirle…"
+			"parentPlaceholder": "Üst talebi belirle…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Alt talepler",
@@ -3540,7 +3543,9 @@
 			"deleteAction": "Talebi Sil",
 			"completeAria": "Alt talebi tamamlandı olarak işaretle",
 			"progress": "{{total}} alt görevin {{completed}} tanesi tamamlandı",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Özellikler",

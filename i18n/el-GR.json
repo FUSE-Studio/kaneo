@@ -3134,7 +3134,8 @@
 				"editorNumberedList": "Αριθμημένη λίστα",
 				"editorCodeBlock": "Μπλοκ κώδικα",
 				"editorUndo": "Αναίρεση",
-				"editorRedo": "Επανάληψη"
+				"editorRedo": "Επανάληψη",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Συντομεύσεις πληκτρολογίου",
 			"searchPlaceholder": "Αναζήτηση με ενέργεια ή πλήκτρο",
@@ -3502,7 +3503,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Εργασία"
@@ -3525,7 +3527,8 @@
 				"blocked_by": "μπλοκάρεται από"
 			},
 			"blockedBy": "Μπλοκάρεται από",
-			"parentPlaceholder": "Ορισμός γονικής εργασίας…"
+			"parentPlaceholder": "Ορισμός γονικής εργασίας…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Υποεργασίες",
@@ -3540,7 +3543,9 @@
 			"deleteAction": "Διαγραφή εργασίας",
 			"completeAria": "Επισήμανση υποεργασίας ως ολοκληρωμένης",
 			"progress": "Ολοκληρώθηκαν {{completed}} από {{total}} υποεργασίες",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Ιδιότητες",

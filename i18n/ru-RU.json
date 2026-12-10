@@ -3242,7 +3242,8 @@
 				"editorNumberedList": "Нумерованный список",
 				"editorCodeBlock": "Блок кода",
 				"editorUndo": "Отменить",
-				"editorRedo": "Повторить"
+				"editorRedo": "Повторить",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Сочетания клавиш",
 			"searchPlaceholder": "Поиск по действию или клавише",
@@ -3620,7 +3621,8 @@
 				"saving": "Сохранение…",
 				"saveFailed": "Не удалось сохранить изменения",
 				"retrySave": "Повторить"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Задача"
@@ -3643,7 +3645,8 @@
 				"blocked_by": "заблокирована"
 			},
 			"blockedBy": "Блокируется",
-			"parentPlaceholder": "Задать родительскую задачу…"
+			"parentPlaceholder": "Задать родительскую задачу…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Подзадачи",
@@ -3658,7 +3661,9 @@
 			"deleteAction": "Удалить задачу",
 			"completeAria": "Отметить подзадачу выполненной",
 			"progress": "Выполнено подзадач: {{completed}} из {{total}}",
-			"noCompletionColumn": "В этом проекте нет подходящей колонки для завершения или повторного открытия этой подзадачи."
+			"noCompletionColumn": "В этом проекте нет подходящей колонки для завершения или повторного открытия этой подзадачи.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Свойства",

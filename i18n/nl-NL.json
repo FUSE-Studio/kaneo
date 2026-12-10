@@ -3134,7 +3134,8 @@
 				"editorNumberedList": "Genummerde lijst",
 				"editorCodeBlock": "Codeblok",
 				"editorUndo": "Ongedaan maken",
-				"editorRedo": "Opnieuw"
+				"editorRedo": "Opnieuw",
+				"removeParent": "Remove parent task"
 			},
 			"title": "Sneltoetsen",
 			"searchPlaceholder": "Zoeken op actie of toets",
@@ -3502,7 +3503,8 @@
 				"saving": "Saving…",
 				"saveFailed": "Changes could not be saved",
 				"retrySave": "Retry"
-			}
+			},
+			"removeParent": "Remove parent"
 		},
 		"entity": {
 			"task": "Taak"
@@ -3525,7 +3527,8 @@
 				"blocked_by": "geblokkeerd door"
 			},
 			"blockedBy": "Geblokkeerd door",
-			"parentPlaceholder": "Bovenliggende taak instellen…"
+			"parentPlaceholder": "Bovenliggende taak instellen…",
+			"removeParent": "Remove parent task"
 		},
 		"subtasks": {
 			"title": "Subtaken",
@@ -3540,7 +3543,9 @@
 			"deleteAction": "Taak verwijderen",
 			"completeAria": "Markeer subtaak als voltooid",
 			"progress": "{{completed}} van {{total}} subtaken voltooid",
-			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask."
+			"noCompletionColumn": "This project has no matching column for completing or reopening this subtask.",
+			"removeFromParent": "Remove from parent",
+			"removeFromParentError": "Failed to remove subtask from parent"
 		},
 		"properties": {
 			"title": "Eigenschappen",
